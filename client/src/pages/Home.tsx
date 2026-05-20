@@ -164,7 +164,7 @@ export default function Home() {
               {[
                 ["2023", "Development begins with medical consultation and database research."],
                 ["2024", "Public platform launches with accredited source aggregation."],
-                ["2025", "Reaches 30,000+ users across 78 countries and is featured in The Wigwam."],
+                ["2025", "Reaches 30,000+ users across 78 countries and is featured in Wingspan."],
                 ["2026", "Full-stack search integration brings live database functionality to the site."],
               ].map(([year, text]) => (
                 <div className="timeline-row" key={year}>
