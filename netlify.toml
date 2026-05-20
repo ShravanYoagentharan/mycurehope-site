@@ -1,0 +1,8 @@
+[build]
+  publish = "dist-site"
+  command = "node_modules/.bin/esbuild client/src/main.tsx --bundle --format=esm --splitting --outdir=dist-site/assets --platform=browser --alias:@=./client/src --loader:.png=file --loader:.svg=file --conditions=style --log-level=info"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,309 @@
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearch } from "wouter";
+import { AlertTriangle, ArrowLeft, Beaker, BookOpen, ExternalLink, Loader2, ShieldAlert } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { getMockDetail, type SearchResult } from "@/lib/mockData";
+import { titleCase } from "@/lib/utils";
+
+export default function TreatmentDetailPage() {
+  const params = useParams<{ name: string }>();
+  const name = params?.name;
+  const search = useSearch();
+  const searchParams = new URLSearchParams(search);
+  const type = (searchParams.get("type") || "drug") as "drug" | "condition";
+  const decodedName = decodeURIComponent(name || "");
+
+  const [detail, setDetail] = useState<SearchResult | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    getMockDetail(decodedName, type).then((result) => {
+      if (cancelled) return;
+      setDetail(result.found ? result.data : null);
+      setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [decodedName, type]);
+
+  const sections = detail
+    ? [
+        { title: "Overview", content: detail.purpose || detail.description, icon: <BookOpen size={19} aria-hidden="true" /> },
+        { title: "How it works", content: detail.howItWorks, icon: <Beaker size={19} aria-hidden="true" /> },
+        { title: "Dosage and administration", content: detail.dosage, icon: <BookOpen size={19} aria-hidden="true" /> },
+        { title: "Side effects", content: detail.sideEffects, icon: <AlertTriangle size={19} aria-hidden="true" /> },
+        { title: "Warnings", content: detail.warnings, icon: <ShieldAlert size={19} aria-hidden="true" /> },
+        { title: "Drug interactions", content: detail.interactions, icon: <AlertTriangle size={19} aria-hidden="true" /> },
+        { title: "Contraindications", content: detail.contraindications, icon: <ShieldAlert size={19} aria-hidden="true" /> },
+        { title: "Storage", content: detail.storage, icon: <BookOpen size={19} aria-hidden="true" /> },
+      ].filter((section) => section.content && section.content.length > 10)
+    : [];
+
+  return (
+    <div className="page detail-page">
+      <Navbar />
+      <main id="main-content">
+        {loading ? (
+          <section className="detail-loading" aria-live="polite">
+            <Loader2 size={38} aria-hidden="true" />
+            <p>Loading official source data...</p>
+          </section>
+        ) : (
+          <>
+            <section className="detail-hero">
+              <div className="section-shell">
+                <Link href="/search" className="back-link">
+                  <ArrowLeft size={18} aria-hidden="true" />
+                  Back to search
+                </Link>
+                <span className="detail-type">{type === "drug" ? "Drug or medication" : "Condition or procedure"}</span>
+                <h1>{titleCase(detail?.name || decodedName)}</h1>
+                <div className="detail-meta-grid">
+                  {detail?.genericName && (
+                    <div>
+                      <span>Generic name</span>
+                      <strong>{titleCase(detail.genericName)}</strong>
+                    </div>
+                  )}
+                  {detail?.manufacturer && (
+                    <div>
+                      <span>Manufacturer</span>
+                      <strong>{detail.manufacturer}</strong>
+                    </div>
+                  )}
+                  <div>
+                    <span>Source</span>
+                    <strong>{detail?.source || "FDA / NIH"}</strong>
+                  </div>
+                </div>
+                <a href={detail?.sourceUrl || "#"} target="_blank" rel="noopener noreferrer" className="source-link">
+                  View official source
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </section>
+
+            <section className="detail-content">
+              <div className="section-shell detail-layout">
+                <aside className="disclaimer-card surface-card">
+                  <ShieldAlert size={22} aria-hidden="true" />
+                  <h2>Medical disclaimer</h2>
+                  <p>
+                    This information is for educational purposes only and is not
+                    a substitute for professional medical advice, diagnosis, or
+                    treatment. Always consult a doctor or pharmacist.
+                  </p>
+                </aside>
+
+                <div className="detail-sections">
+                  {!detail && (
+                    <div className="surface-card fallback-card">
+                      <h2>We could not load full details for {decodedName}.</h2>
+                      <p>
+                        Try searching directly on{" "}
+                        <a href={`https://www.fda.gov/search?s=${encodeURIComponent(decodedName)}`} target="_blank" rel="noopener noreferrer">
+                          FDA.gov
+                        </a>{" "}
+                        or{" "}
+                        <a href={`https://medlineplus.gov/search/?query=${encodeURIComponent(decodedName)}`} target="_blank" rel="noopener noreferrer">
+                          MedlinePlus.gov
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  )}
+
+                  {sections.map((section) => (
+                    <article className="surface-card detail-section" key={section.title}>
+                      <h2>
+                        {section.icon}
+                        {section.title}
+                      </h2>
+                      <div>
+                        {section.content!.split("\n").filter(Boolean).map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+      </main>
+      <Footer />
+
+      <style>{`
+        .detail-loading {
+          min-height: 55vh;
+          display: grid;
+          place-items: center;
+          align-content: center;
+          gap: 1rem;
+          color: #536769;
+        }
+
+        .detail-loading svg {
+          color: #bf5b39;
+          animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+
+        .detail-hero {
+          padding: 3.5rem 0 3rem;
+          background:
+            linear-gradient(120deg, rgba(16, 44, 47, 0.96), rgba(25, 87, 84, 0.88)),
+            url("https://images.unsplash.com/photo-1583912267550-d44c543e349d?auto=format&fit=crop&w=1800&q=80");
+          background-position: center;
+          background-size: cover;
+          color: #fff;
+        }
+
+        .back-link,
+        .source-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          color: #f0c09d;
+          font-weight: 900;
+          text-decoration: none;
+        }
+
+        .detail-type {
+          display: block;
+          margin-top: 2rem;
+          color: #f0c09d;
+          font-size: 0.78rem;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .detail-hero h1 {
+          max-width: 900px;
+          margin: 0.6rem 0 0;
+          font-size: clamp(2.4rem, 6vw, 5rem);
+          line-height: 1;
+          font-weight: 850;
+        }
+
+        .detail-meta-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+          gap: 0.75rem;
+          max-width: 900px;
+          margin: 2rem 0 1rem;
+        }
+
+        .detail-meta-grid div {
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.1);
+          padding: 0.9rem;
+        }
+
+        .detail-meta-grid span {
+          display: block;
+          margin-bottom: 0.25rem;
+          color: rgba(255, 255, 255, 0.68);
+          font-size: 0.78rem;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
+        .detail-content {
+          padding: 3rem 0 5rem;
+        }
+
+        .detail-layout {
+          display: grid;
+          grid-template-columns: minmax(220px, 0.35fr) minmax(0, 1fr);
+          gap: 1rem;
+          align-items: start;
+        }
+
+        .disclaimer-card {
+          position: sticky;
+          top: 92px;
+          padding: 1.2rem;
+          background: #fff8ea;
+        }
+
+        .disclaimer-card svg {
+          color: #a45b20;
+        }
+
+        .disclaimer-card h2 {
+          margin: 0.7rem 0 0.5rem;
+          font-size: 1.1rem;
+        }
+
+        .disclaimer-card p,
+        .fallback-card p,
+        .detail-section p {
+          color: #536769;
+          line-height: 1.75;
+        }
+
+        .detail-sections {
+          display: grid;
+          gap: 0.9rem;
+        }
+
+        .fallback-card,
+        .detail-section {
+          padding: 1.35rem;
+        }
+
+        .fallback-card h2,
+        .detail-section h2 {
+          margin: 0 0 0.9rem;
+          font-size: 1.35rem;
+        }
+
+        .detail-section h2 {
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+        }
+
+        .detail-section h2 svg {
+          color: #195754;
+        }
+
+        .detail-section p {
+          margin: 0 0 0.9rem;
+        }
+
+        .detail-section p:last-child {
+          margin-bottom: 0;
+        }
+
+        .fallback-card a {
+          color: #195754;
+          font-weight: 900;
+        }
+
+        @media (max-width: 860px) {
+          .detail-layout {
+            grid-template-columns: 1fr;
+          }
+
+          .disclaimer-card {
+            position: static;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
