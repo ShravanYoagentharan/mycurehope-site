@@ -1,16 +1,50 @@
 import { Link } from "wouter";
+import { useEffect, useState } from "react";
 import { ArrowRight, Database, Globe2, Search, ShieldCheck, Sparkles, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MedicalMotion from "@/components/MedicalMotion";
 
 const stats = [
-  { label: "searches completed", value: "160K+" },
-  { label: "users reached", value: "30K+" },
-  { label: "drugs and conditions", value: "100K+" },
-  { label: "countries", value: "78" },
+  { label: "searches completed", value: 160000, suffix: "+" },
+  { label: "users reached", value: 30000, suffix: "+" },
+  { label: "drugs and conditions", value: 100000, suffix: "+" },
+  { label: "countries", value: 78, suffix: "" },
 ];
 
 const sources = ["FDA OpenFDA", "NIH MedlinePlus", "Health.gov", "NLM RxNav"];
+
+function AnimatedStat({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const duration = 1800;
+    const start = performance.now();
+    let frame = 0;
+
+    const animate = (time: number) => {
+      const progress = Math.min((time - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(value * eased));
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+
+  const formatted = value >= 1000 ? count.toLocaleString() : count.toString();
+
+  return (
+    <>
+      {formatted}
+      {suffix}
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -18,6 +52,7 @@ export default function Home() {
       <Navbar />
       <main id="main-content">
         <section className="hero-band">
+          <MedicalMotion />
           <div className="hero-inner home-hero-grid">
             <div>
               <p className="eyebrow">Medical search, made human</p>
@@ -75,7 +110,9 @@ export default function Home() {
           <div className="section-shell stats-grid">
             {stats.map((stat) => (
               <div key={stat.label} className="stat-item">
-                <strong>{stat.value}</strong>
+                <strong>
+                  <AnimatedStat value={stat.value} suffix={stat.suffix} />
+                </strong>
                 <span>{stat.label}</span>
               </div>
             ))}
@@ -274,6 +311,7 @@ export default function Home() {
           display: block;
           color: #102c2f;
           font-size: clamp(1.8rem, 4vw, 3rem);
+          font-variant-numeric: tabular-nums;
           line-height: 1;
         }
 

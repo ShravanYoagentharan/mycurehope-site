@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Mail, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MedicalMotion from "@/components/MedicalMotion";
 
 type Person = {
   initials: string;
@@ -65,6 +66,7 @@ export default function About() {
       <Navbar />
       <main id="main-content">
         <section className="hero-band">
+          <MedicalMotion />
           <div className="hero-inner">
             <p className="eyebrow">About MyCureHope</p>
             <h1 className="hero-title">A nonprofit built to make trusted care information easier to reach.</h1>
@@ -244,10 +246,18 @@ export default function About() {
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
+          max-width: 100%;
           color: #195754;
-          font-size: 0.9rem;
+          font-size: clamp(0.72rem, 1.8vw, 0.9rem);
           font-weight: 800;
+          line-height: 1.35;
           text-decoration: none;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+
+        .person-email svg {
+          flex: 0 0 auto;
         }
 
         .value-list {

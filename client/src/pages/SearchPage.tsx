@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Activity, Beaker, ClipboardPlus, Database, FlaskConical, Loader2, Search as SearchIcon } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MedicalMotion from "@/components/MedicalMotion";
 import { searchMockData, type SearchResult } from "@/lib/mockData";
 import { titleCase } from "@/lib/utils";
 
@@ -70,6 +71,7 @@ export default function SearchPage() {
       <Navbar />
       <main id="main-content">
         <section className="search-hero">
+          <MedicalMotion />
           <div className="section-shell search-shell">
             <div>
               <p className="eyebrow">FDA, NIH, Health.gov, and NLM</p>
@@ -186,6 +188,8 @@ export default function SearchPage() {
 
       <style>{`
         .search-hero {
+          position: relative;
+          overflow: hidden;
           background:
             linear-gradient(120deg, rgba(16, 44, 47, 0.95), rgba(25, 87, 84, 0.88)),
             url("https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1800&q=80");

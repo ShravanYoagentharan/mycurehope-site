@@ -3,6 +3,7 @@ import { Link, useParams, useSearch } from "wouter";
 import { AlertTriangle, ArrowLeft, Beaker, BookOpen, ExternalLink, Loader2, ShieldAlert } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MedicalMotion from "@/components/MedicalMotion";
 import { getMockDetail, type SearchResult } from "@/lib/mockData";
 import { titleCase } from "@/lib/utils";
 
@@ -56,6 +57,7 @@ export default function TreatmentDetailPage() {
         ) : (
           <>
             <section className="detail-hero">
+              <MedicalMotion />
               <div className="section-shell">
                 <Link href="/search" className="back-link">
                   <ArrowLeft size={18} aria-hidden="true" />
@@ -159,6 +161,8 @@ export default function TreatmentDetailPage() {
         }
 
         .detail-hero {
+          position: relative;
+          overflow: hidden;
           padding: 3.5rem 0 3rem;
           background:
             linear-gradient(120deg, rgba(16, 44, 47, 0.96), rgba(25, 87, 84, 0.88)),

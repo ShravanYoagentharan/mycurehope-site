@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown, Mail } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MedicalMotion from "@/components/MedicalMotion";
 
 const faqs = [
   {
@@ -86,6 +87,7 @@ export default function FAQ() {
       <Navbar />
       <main id="main-content">
         <section className="hero-band">
+          <MedicalMotion />
           <div className="hero-inner">
             <p className="eyebrow">FAQ</p>
             <h1 className="hero-title">Clear answers before you search.</h1>

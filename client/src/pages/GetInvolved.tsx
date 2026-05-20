@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import { HeartHandshake, Mail, Megaphone, Stethoscope } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MedicalMotion from "@/components/MedicalMotion";
 
 const paths = [
   {
@@ -50,6 +51,7 @@ export default function GetInvolved() {
       <Navbar />
       <main id="main-content">
         <section className="hero-band">
+          <MedicalMotion />
           <div className="hero-inner">
             <p className="eyebrow">Get involved</p>
             <h1 className="hero-title">Help make medical information easier to reach.</h1>

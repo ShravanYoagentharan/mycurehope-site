@@ -2,11 +2,9 @@
  * mockData.ts — MyCureHope
  * Live data from multiple free medical APIs:
  *   - FDA OpenFDA (drugs, OTC medications, supplements)
- *   - NIH MedlinePlus (conditions, symptoms, procedures)
- *   - NIH Health.gov (wellness topics, vitamins, procedures)
- *   - NLM RxNav (drug name verification, side effects)
- *
- * Same SearchResult interface and function signatures — no other files change.
+ *   - NIH MedlinePlus wsearch (conditions, symptoms, procedures) ← FIXED
+ *   - NIH Health.gov (wellness topics, vitamins, procedures)      ← FIXED
+ *   - NLM RxNav (drug name verification)
  */
 
 export interface SearchResult {
@@ -45,6 +43,39 @@ function safeFetch(url: string): Promise<Response> {
   return fetch(url, { signal: AbortSignal.timeout(8000) })
 }
 
+function classifyTitle(title: string, summary: string): SearchResult['type'] {
+  const t = title.toLowerCase()
+  const s = summary.toLowerCase()
+
+  if (
+    t.includes('vitamin') || t.includes('supplement') ||
+    t.includes('mineral') || t.includes('omega') ||
+    t.includes('probiotic') || t.includes('herbal')
+  ) return 'supplement'
+
+  if (
+    t.includes('surgery') || t.includes('procedure') ||
+    t.includes('therapy') || t.includes('transplant') ||
+    t.includes('scan') || t.includes('test') ||
+    t.includes('screening') || t.includes('biopsy') ||
+    t.includes('endoscopy') || t.includes('mri') ||
+    t.includes('x-ray') || t.includes('ultrasound') ||
+    t.includes('vaccine') || t.includes('checkup') ||
+    t.includes('injection') || t.includes('immunization')
+  ) return 'procedure'
+
+  if (
+    t.includes('pain') || t.includes('fever') || t.includes('nausea') ||
+    t.includes('fatigue') || t.includes('cough') || t.includes('rash') ||
+    t.includes('headache') || t.includes('dizziness') || t.includes('swelling') ||
+    t.includes('bleeding') || t.includes('itch') || t.includes('vomit') ||
+    t.includes('shortness') || t.includes('chest') ||
+    s.includes('symptom')
+  ) return 'symptom'
+
+  return 'condition'
+}
+
 // ── 1. FDA Drug Search (prescription + OTC + supplements) ────────────────────
 
 async function searchFDADrugs(query: string): Promise<SearchResult[]> {
@@ -68,16 +99,17 @@ async function searchFDADrugs(query: string): Promise<SearchResult[]> {
 
     const seen = new Set<string>()
     return raw
-      .map((r: any): SearchResult => {
+      .map((r: any): SearchResult | null => {
         const brand: string[] = r.openfda?.brand_name ?? []
         const generic: string[] = r.openfda?.generic_name ?? []
         const substanceName: string[] = r.openfda?.substance_name ?? []
         const fallbackName =
-          (clean(r.purpose?.[0])?.split(/[.,]/)[0]?.slice(0, 60)) ||
-          (clean(r.indications_and_usage?.[0])?.split(/[.,]/)[0]?.slice(0, 60)) ||
+          clean(r.purpose?.[0])?.split(/[.,]/)[0]?.slice(0, 60) ||
+          clean(r.indications_and_usage?.[0])?.split(/[.,]/)[0]?.slice(0, 60) ||
           ''
         const name = brand[0] ?? generic[0] ?? substanceName[0] ?? (fallbackName || null)
-        if (!name) return null as any
+        if (!name) return null
+
         const purposeText = clean(r.purpose?.[0] ?? '')
         const nameLower = name.toLowerCase()
 
@@ -118,7 +150,7 @@ async function searchFDADrugs(query: string): Promise<SearchResult[]> {
           sourceUrl: 'https://www.accessdata.fda.gov/scripts/cder/daf/',
         }
       })
-      .filter(r => {
+      .filter((r): r is SearchResult => {
         if (!r) return false
         const key = r.name.toLowerCase()
         if (seen.has(key)) return false
@@ -131,61 +163,53 @@ async function searchFDADrugs(query: string): Promise<SearchResult[]> {
   }
 }
 
-// ── 2. NIH MedlinePlus (conditions, symptoms, procedures) ────────────────────
+// ── 2. NIH MedlinePlus wsearch — free-text, returns XML ──────────────────────
+//
+//  FIX: The old code called the MedlinePlus *Connect* API which requires an
+//  ICD-10 code (mainSearchCriteria.v.c). Without one it always returns an
+//  empty feed. We now use the NLM Web Service search endpoint instead, which
+//  accepts plain keywords and returns real health-topic documents.
 
 async function searchNIHMedlinePlus(query: string): Promise<SearchResult[]> {
   try {
-    const url = `https://connect.medlineplus.gov/application?mainSearchCriteria.v.cs=2.16.840.1.113883.6.90&mainSearchCriteria.v.dn=${encodeURIComponent(query)}&knowledgeResponseType=application/json&informationRecipient.languageCode.c=en`
+    const url = `https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=${encodeURIComponent(query)}&retmax=6`
     const res = await safeFetch(url)
     if (!res.ok) return []
-    const data = await res.json()
-    const entries: any[] = data.feed?.entry ?? []
 
-    return entries.slice(0, 6).map((e: any): SearchResult => {
-      const title: string = e.title?.[0]?.['_value'] ?? query
-      const summary: string = e.summary?.[0]?.['_value'] ?? ''
-      const t = title.toLowerCase()
-      const s = summary.toLowerCase()
+    const text = await res.text()
+    const parser = new DOMParser()
+    const xml = parser.parseFromString(text, 'application/xml')
+    const docs = Array.from(xml.querySelectorAll('document'))
 
-      let type: SearchResult['type'] = 'condition'
-      if (
-        t.includes('surgery') || t.includes('procedure') ||
-        t.includes('therapy') || t.includes('transplant') ||
-        t.includes('scan') || t.includes('test') || t.includes('screening') ||
-        t.includes('biopsy') || t.includes('endoscopy') || t.includes('mri') ||
-        t.includes('x-ray') || t.includes('ultrasound') || t.includes('vaccine')
-      ) type = 'procedure'
-      else if (
-        t.includes('pain') || t.includes('fever') || t.includes('nausea') ||
-        t.includes('fatigue') || t.includes('cough') || t.includes('rash') ||
-        t.includes('headache') || t.includes('dizziness') || t.includes('swelling') ||
-        t.includes('bleeding') || t.includes('itch') || t.includes('vomit') ||
-        t.includes('shortness') || t.includes('chest') || s.includes('symptom')
-      ) type = 'symptom'
-      else if (
-        t.includes('vitamin') || t.includes('supplement') ||
-        t.includes('mineral') || t.includes('omega') || t.includes('probiotic') ||
-        t.includes('melatonin') || t.includes('herbal')
-      ) type = 'supplement'
+    return docs.slice(0, 6).map((doc): SearchResult => {
+      // Each <content name="..."> element holds a specific field
+      const get = (name: string): string =>
+        doc.querySelector(`content[name="${name}"]`)?.textContent ?? ''
+
+      const title = clean(get('title')) || query
+      const fullSummary = clean(get('FullSummary'))
+      const snippet = clean(get('snippet'))
+      const summary = fullSummary || snippet
+      const sourceUrl = doc.getAttribute('url') ?? 'https://medlineplus.gov'
 
       return {
         id: `nih-${Math.random().toString(36).slice(2, 8)}`,
-        type,
+        type: classifyTitle(title, summary),
         name: title,
         genericName: '',
         manufacturer: '',
         summary: truncate(summary, 220),
-        purpose: clean(summary),
-        warnings: '',
+        purpose: summary,
+        warnings: clean(get('also_called')),
         dosage: '',
         sideEffects: '',
         interactions: '',
         contraindications: '',
-        description: clean(e['content']?.[0]?.['_value'] ?? summary),
+        description: fullSummary || snippet,
         howItWorks: '',
         storage: '',
         source: 'NIH MedlinePlus',
-        sourceUrl: e.link?.[0]?.['href'] ?? 'https://medlineplus.gov',
+        sourceUrl,
       }
     })
   } catch (err) {
@@ -195,6 +219,10 @@ async function searchNIHMedlinePlus(query: string): Promise<SearchResult[]> {
 }
 
 // ── 3. NIH Health.gov Topics (procedures, wellness, vitamins) ─────────────────
+//
+//  FIX: r.Sections.section is sometimes a single object (not an array) when
+//  there is only one section. Wrapping with Array.isArray guard prevents the
+//  silent failure that left firstContent / allContent empty.
 
 async function searchHealthGov(query: string): Promise<SearchResult[]> {
   try {
@@ -204,21 +232,23 @@ async function searchHealthGov(query: string): Promise<SearchResult[]> {
     const data = await res.json()
     const resources: any[] = data.Result?.Resources?.Resource ?? []
 
-    return resources.slice(0, 4).map((r: any): SearchResult => {
+    // API also returns a single object instead of an array when there is only
+    // one result — normalise that too.
+    const normalised = Array.isArray(resources) ? resources : [resources]
+
+    return normalised.slice(0, 4).map((r: any): SearchResult => {
       const title: string = r.Title ?? query
-      const sections: any[] = r.Sections?.section ?? []
+
+      // FIX: section can be a plain object when there is only one section
+      const rawSections = r.Sections?.section ?? []
+      const sections: any[] = Array.isArray(rawSections) ? rawSections : [rawSections]
+
       const firstContent = clean(sections[0]?.Content ?? '')
       const allContent = clean(sections.map((s: any) => s.Content ?? '').join(' '))
-      const t = title.toLowerCase()
-
-      let type: SearchResult['type'] = 'condition'
-      if (t.includes('vitamin') || t.includes('supplement') || t.includes('mineral') || t.includes('omega')) type = 'supplement'
-      else if (t.includes('surgery') || t.includes('screening') || t.includes('test') || t.includes('vaccine') || t.includes('checkup')) type = 'procedure'
-      else if (t.includes('pain') || t.includes('symptom') || t.includes('fatigue') || t.includes('fever')) type = 'symptom'
 
       return {
         id: `healthgov-${Math.random().toString(36).slice(2, 8)}`,
-        type,
+        type: classifyTitle(title, firstContent),
         name: title,
         genericName: '',
         manufacturer: '',
@@ -340,7 +370,7 @@ async function getFDADetail(name: string): Promise<SearchResult | null> {
   }
 }
 
-// ── Public API (same signatures — SearchPage & TreatmentDetailPage unchanged) ─
+// ── Public API ────────────────────────────────────────────────────────────────
 
 export async function searchMockData(
   query: string,
@@ -371,7 +401,9 @@ export async function searchMockData(
   if (filter === 'drug') {
     combined = combined.filter(r => r.type === 'drug' || r.type === 'supplement')
   } else if (filter === 'condition') {
-    combined = combined.filter(r => r.type === 'condition' || r.type === 'symptom' || r.type === 'procedure')
+    combined = combined.filter(r =>
+      r.type === 'condition' || r.type === 'symptom' || r.type === 'procedure'
+    )
   }
 
   return combined.slice(0, limit)

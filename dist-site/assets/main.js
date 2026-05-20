@@ -1328,7 +1328,7 @@ var require_react_dom_development = __commonJS({
         return dispatcher;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React28 = require_react(), Internals = {
+      var React24 = require_react(), Internals = {
         d: {
           f: noop3,
           r: function() {
@@ -1346,7 +1346,7 @@ var require_react_dom_development = __commonJS({
         },
         p: 0,
         findDOMNode: null
-      }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React28.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React24.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
         "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
       );
@@ -2881,7 +2881,7 @@ var require_react_dom_client_development = __commonJS({
         "number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
       }
       function validateOptionProps(element, props) {
-        null == props.value && ("object" === typeof props.children && null !== props.children ? React28.Children.forEach(props.children, function(child) {
+        null == props.value && ("object" === typeof props.children && null !== props.children ? React24.Children.forEach(props.children, function(child) {
           null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
             "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
           ));
@@ -18513,14 +18513,14 @@ var require_react_dom_client_development = __commonJS({
         ));
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var Scheduler = require_scheduler(), React28 = require_react(), ReactDOM5 = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+      var Scheduler = require_scheduler(), React24 = require_react(), ReactDOM5 = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
       Symbol.for("react.scope");
       var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
       Symbol.for("react.legacy_hidden");
       Symbol.for("react.tracing_marker");
       var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
       Symbol.for("react.view_transition");
-      var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React28.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM5.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+      var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React24.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM5.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
         pending: false,
         data: null,
         method: null,
@@ -21308,7 +21308,7 @@ var require_react_dom_client_development = __commonJS({
         }
       };
       (function() {
-        var isomorphicReactPackageVersion = React28.version;
+        var isomorphicReactPackageVersion = React24.version;
         if ("19.2.1" !== isomorphicReactPackageVersion)
           throw Error(
             'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.1\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -21662,18 +21662,18 @@ var require_react_jsx_runtime_development = __commonJS({
       function isValidElement3(object) {
         return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
       }
-      var React28 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React28.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+      var React24 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React24.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
         return null;
       };
-      React28 = {
+      React24 = {
         react_stack_bottom_frame: function(callStackForError) {
           return callStackForError();
         }
       };
       var specialPropKeyWarningShown;
       var didWarnAboutElementRef = {};
-      var unknownOwnerDebugStack = React28.react_stack_bottom_frame.bind(
-        React28,
+      var unknownOwnerDebugStack = React24.react_stack_bottom_frame.bind(
+        React24,
         UnknownOwner
       )();
       var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
@@ -21726,7 +21726,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return x2 === y && (0 !== x2 || 1 / x2 === 1 / y) || x2 !== x2 && y !== y;
       }
       function useSyncExternalStore$2(subscribe, getSnapshot) {
-        didWarnOld18Alpha || void 0 === React28.startTransition || (didWarnOld18Alpha = true, console.error(
+        didWarnOld18Alpha || void 0 === React24.startTransition || (didWarnOld18Alpha = true, console.error(
           "You are using an outdated, pre-release alpha of React 18 that does not support useSyncExternalStore. The use-sync-external-store shim will not work correctly. Upgrade to a newer pre-release."
         ));
         var value = getSnapshot();
@@ -21736,7 +21736,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
             "The result of getSnapshot should be cached to avoid an infinite loop"
           ), didWarnUncachedGetSnapshot = true);
         }
-        cachedValue = useState18({
+        cachedValue = useState19({
           inst: { value, getSnapshot }
         });
         var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
@@ -21748,7 +21748,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
           },
           [subscribe, value, getSnapshot]
         );
-        useEffect15(
+        useEffect16(
           function() {
             checkIfSnapshotChanged(inst) && forceUpdate({ inst });
             return subscribe(function() {
@@ -21774,8 +21774,8 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return getSnapshot();
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React28 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState18 = React28.useState, useEffect15 = React28.useEffect, useLayoutEffect5 = React28.useLayoutEffect, useDebugValue = React28.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
-      exports.useSyncExternalStore = void 0 !== React28.useSyncExternalStore ? React28.useSyncExternalStore : shim;
+      var React24 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState19 = React24.useState, useEffect16 = React24.useEffect, useLayoutEffect5 = React24.useLayoutEffect, useDebugValue = React24.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+      exports.useSyncExternalStore = void 0 !== React24.useSyncExternalStore ? React24.useSyncExternalStore : shim;
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
     })();
   }
@@ -22176,10 +22176,10 @@ var Observer = class {
         });
       }
     };
-    this.custom = (jsx10, data) => {
+    this.custom = (jsx28, data) => {
       const id = (data == null ? void 0 : data.id) || toastsCounter++;
       this.create({
-        jsx: jsx10(id),
+        jsx: jsx28(id),
         id,
         ...data
       });
@@ -22916,9 +22916,10 @@ var Toaster = /* @__PURE__ */ import_react.default.forwardRef(function Toaster2(
 });
 
 // client/src/components/ui/sonner.tsx
+var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
 var Toaster3 = ({ ...props }) => {
   const { theme = "system" } = z();
-  return /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
     Toaster,
     {
       theme,
@@ -22933,11 +22934,8 @@ var Toaster3 = ({ ...props }) => {
   );
 };
 
-// client/src/components/ui/tooltip.tsx
-var React21 = __toESM(require_react(), 1);
-
 // node_modules/.pnpm/@radix-ui+react-tooltip@1.2.8_@types+react-dom@19.2.1_@types+react@19.2.1__@types+react_cf38e8bef4fd3f50a3a3839d1868f5b4/node_modules/@radix-ui/react-tooltip/dist/index.mjs
-var React20 = __toESM(require_react(), 1);
+var React19 = __toESM(require_react(), 1);
 
 // node_modules/.pnpm/@radix-ui+primitive@1.1.3/node_modules/@radix-ui/primitive/dist/index.mjs
 var canUseDOM = !!(typeof window !== "undefined" && window.document && window.document.createElement);
@@ -22951,7 +22949,7 @@ function composeEventHandlers(originalEventHandler, ourEventHandler, { checkForD
 }
 
 // node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
-var React3 = __toESM(require_react(), 1);
+var React2 = __toESM(require_react(), 1);
 function setRef(ref, value) {
   if (typeof ref === "function") {
     return ref(value);
@@ -22984,28 +22982,28 @@ function composeRefs(...refs) {
   };
 }
 function useComposedRefs(...refs) {
-  return React3.useCallback(composeRefs(...refs), refs);
+  return React2.useCallback(composeRefs(...refs), refs);
 }
 
 // node_modules/.pnpm/@radix-ui+react-context@1.1.2_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-context/dist/index.mjs
-var React4 = __toESM(require_react(), 1);
-var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
+var React3 = __toESM(require_react(), 1);
+var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 function createContextScope(scopeName, createContextScopeDeps = []) {
   let defaultContexts = [];
   function createContext32(rootComponentName, defaultContext) {
-    const BaseContext = React4.createContext(defaultContext);
+    const BaseContext = React3.createContext(defaultContext);
     const index2 = defaultContexts.length;
     defaultContexts = [...defaultContexts, defaultContext];
     const Provider2 = (props) => {
       const { scope, children, ...context } = props;
       const Context = scope?.[scopeName]?.[index2] || BaseContext;
-      const value = React4.useMemo(() => context, Object.values(context));
-      return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Context.Provider, { value, children });
+      const value = React3.useMemo(() => context, Object.values(context));
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Context.Provider, { value, children });
     };
     Provider2.displayName = rootComponentName + "Provider";
     function useContext22(consumerName, scope) {
       const Context = scope?.[scopeName]?.[index2] || BaseContext;
-      const context = React4.useContext(Context);
+      const context = React3.useContext(Context);
       if (context) return context;
       if (defaultContext !== void 0) return defaultContext;
       throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
@@ -23014,11 +23012,11 @@ function createContextScope(scopeName, createContextScopeDeps = []) {
   }
   const createScope = () => {
     const scopeContexts = defaultContexts.map((defaultContext) => {
-      return React4.createContext(defaultContext);
+      return React3.createContext(defaultContext);
     });
     return function useScope(scope) {
       const contexts = scope?.[scopeName] || scopeContexts;
-      return React4.useMemo(
+      return React3.useMemo(
         () => ({ [`__scope${scopeName}`]: { ...scope, [scopeName]: contexts } }),
         [scope, contexts]
       );
@@ -23041,7 +23039,7 @@ function composeContextScopes(...scopes) {
         const currentScope = scopeProps[`__scope${scopeName}`];
         return { ...nextScopes2, ...currentScope };
       }, {});
-      return React4.useMemo(() => ({ [`__scope${baseScope.scopeName}`]: nextScopes }), [nextScopes]);
+      return React3.useMemo(() => ({ [`__scope${baseScope.scopeName}`]: nextScopes }), [nextScopes]);
     };
   };
   createScope.scopeName = baseScope.scopeName;
@@ -23049,35 +23047,35 @@ function composeContextScopes(...scopes) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-dismissable-layer@1.1.11_@types+react-dom@19.2.1_@types+react@19.2.1__@_6938744f5e4e35f3d76d7cb8422ccfb4/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs
-var React9 = __toESM(require_react(), 1);
+var React8 = __toESM(require_react(), 1);
 
 // node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.2.1_@types+react@19.2.1__@types+rea_e3df678b4bfbefc5aee41d192f5f7c26/node_modules/@radix-ui/react-primitive/dist/index.mjs
-var React6 = __toESM(require_react(), 1);
+var React5 = __toESM(require_react(), 1);
 var ReactDOM2 = __toESM(require_react_dom(), 1);
 
 // node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-slot/dist/index.mjs
-var React5 = __toESM(require_react(), 1);
-var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
+var React4 = __toESM(require_react(), 1);
+var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
 // @__NO_SIDE_EFFECTS__
 function createSlot(ownerName) {
   const SlotClone = /* @__PURE__ */ createSlotClone(ownerName);
-  const Slot2 = React5.forwardRef((props, forwardedRef) => {
+  const Slot2 = React4.forwardRef((props, forwardedRef) => {
     const { children, ...slotProps } = props;
-    const childrenArray = React5.Children.toArray(children);
+    const childrenArray = React4.Children.toArray(children);
     const slottable = childrenArray.find(isSlottable);
     if (slottable) {
       const newElement = slottable.props.children;
       const newChildren = childrenArray.map((child) => {
         if (child === slottable) {
-          if (React5.Children.count(newElement) > 1) return React5.Children.only(null);
-          return React5.isValidElement(newElement) ? newElement.props.children : null;
+          if (React4.Children.count(newElement) > 1) return React4.Children.only(null);
+          return React4.isValidElement(newElement) ? newElement.props.children : null;
         } else {
           return child;
         }
       });
-      return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(SlotClone, { ...slotProps, ref: forwardedRef, children: React5.isValidElement(newElement) ? React5.cloneElement(newElement, void 0, newChildren) : null });
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SlotClone, { ...slotProps, ref: forwardedRef, children: React4.isValidElement(newElement) ? React4.cloneElement(newElement, void 0, newChildren) : null });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(SlotClone, { ...slotProps, ref: forwardedRef, children });
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SlotClone, { ...slotProps, ref: forwardedRef, children });
   });
   Slot2.displayName = `${ownerName}.Slot`;
   return Slot2;
@@ -23085,17 +23083,17 @@ function createSlot(ownerName) {
 var Slot = /* @__PURE__ */ createSlot("Slot");
 // @__NO_SIDE_EFFECTS__
 function createSlotClone(ownerName) {
-  const SlotClone = React5.forwardRef((props, forwardedRef) => {
+  const SlotClone = React4.forwardRef((props, forwardedRef) => {
     const { children, ...slotProps } = props;
-    if (React5.isValidElement(children)) {
+    if (React4.isValidElement(children)) {
       const childrenRef = getElementRef(children);
       const props2 = mergeProps(slotProps, children.props);
-      if (children.type !== React5.Fragment) {
+      if (children.type !== React4.Fragment) {
         props2.ref = forwardedRef ? composeRefs(forwardedRef, childrenRef) : childrenRef;
       }
-      return React5.cloneElement(children, props2);
+      return React4.cloneElement(children, props2);
     }
-    return React5.Children.count(children) > 1 ? React5.Children.only(null) : null;
+    return React4.Children.count(children) > 1 ? React4.Children.only(null) : null;
   });
   SlotClone.displayName = `${ownerName}.SlotClone`;
   return SlotClone;
@@ -23104,14 +23102,14 @@ var SLOTTABLE_IDENTIFIER = Symbol("radix.slottable");
 // @__NO_SIDE_EFFECTS__
 function createSlottable(ownerName) {
   const Slottable2 = ({ children }) => {
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children });
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children });
   };
   Slottable2.displayName = `${ownerName}.Slottable`;
   Slottable2.__radixId = SLOTTABLE_IDENTIFIER;
   return Slottable2;
 }
 function isSlottable(child) {
-  return React5.isValidElement(child) && typeof child.type === "function" && "__radixId" in child.type && child.type.__radixId === SLOTTABLE_IDENTIFIER;
+  return React4.isValidElement(child) && typeof child.type === "function" && "__radixId" in child.type && child.type.__radixId === SLOTTABLE_IDENTIFIER;
 }
 function mergeProps(slotProps, childProps) {
   const overrideProps = { ...childProps };
@@ -23152,7 +23150,7 @@ function getElementRef(element) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.2.1_@types+react@19.2.1__@types+rea_e3df678b4bfbefc5aee41d192f5f7c26/node_modules/@radix-ui/react-primitive/dist/index.mjs
-var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
 var NODES = [
   "a",
   "button",
@@ -23174,13 +23172,13 @@ var NODES = [
 ];
 var Primitive = NODES.reduce((primitive, node) => {
   const Slot2 = createSlot(`Primitive.${node}`);
-  const Node2 = React6.forwardRef((props, forwardedRef) => {
+  const Node2 = React5.forwardRef((props, forwardedRef) => {
     const { asChild, ...primitiveProps } = props;
     const Comp = asChild ? Slot2 : node;
     if (typeof window !== "undefined") {
       window[Symbol.for("radix-ui")] = true;
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Comp, { ...primitiveProps, ref: forwardedRef });
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Comp, { ...primitiveProps, ref: forwardedRef });
   });
   Node2.displayName = `Primitive.${node}`;
   return { ...primitive, [node]: Node2 };
@@ -23190,20 +23188,20 @@ function dispatchDiscreteCustomEvent(target, event) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.1_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
-var React7 = __toESM(require_react(), 1);
+var React6 = __toESM(require_react(), 1);
 function useCallbackRef(callback) {
-  const callbackRef = React7.useRef(callback);
-  React7.useEffect(() => {
+  const callbackRef = React6.useRef(callback);
+  React6.useEffect(() => {
     callbackRef.current = callback;
   });
-  return React7.useMemo(() => (...args) => callbackRef.current?.(...args), []);
+  return React6.useMemo(() => (...args) => callbackRef.current?.(...args), []);
 }
 
 // node_modules/.pnpm/@radix-ui+react-use-escape-keydown@1.1.1_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-use-escape-keydown/dist/index.mjs
-var React8 = __toESM(require_react(), 1);
+var React7 = __toESM(require_react(), 1);
 function useEscapeKeydown(onEscapeKeyDownProp, ownerDocument = globalThis?.document) {
   const onEscapeKeyDown = useCallbackRef(onEscapeKeyDownProp);
-  React8.useEffect(() => {
+  React7.useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onEscapeKeyDown(event);
@@ -23215,18 +23213,18 @@ function useEscapeKeydown(onEscapeKeyDownProp, ownerDocument = globalThis?.docum
 }
 
 // node_modules/.pnpm/@radix-ui+react-dismissable-layer@1.1.11_@types+react-dom@19.2.1_@types+react@19.2.1__@_6938744f5e4e35f3d76d7cb8422ccfb4/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs
-var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 var DISMISSABLE_LAYER_NAME = "DismissableLayer";
 var CONTEXT_UPDATE = "dismissableLayer.update";
 var POINTER_DOWN_OUTSIDE = "dismissableLayer.pointerDownOutside";
 var FOCUS_OUTSIDE = "dismissableLayer.focusOutside";
 var originalBodyPointerEvents;
-var DismissableLayerContext = React9.createContext({
+var DismissableLayerContext = React8.createContext({
   layers: /* @__PURE__ */ new Set(),
   layersWithOutsidePointerEventsDisabled: /* @__PURE__ */ new Set(),
   branches: /* @__PURE__ */ new Set()
 });
-var DismissableLayer = React9.forwardRef(
+var DismissableLayer = React8.forwardRef(
   (props, forwardedRef) => {
     const {
       disableOutsidePointerEvents = false,
@@ -23237,10 +23235,10 @@ var DismissableLayer = React9.forwardRef(
       onDismiss,
       ...layerProps
     } = props;
-    const context = React9.useContext(DismissableLayerContext);
-    const [node, setNode] = React9.useState(null);
+    const context = React8.useContext(DismissableLayerContext);
+    const [node, setNode] = React8.useState(null);
     const ownerDocument = node?.ownerDocument ?? globalThis?.document;
-    const [, force] = React9.useState({});
+    const [, force] = React8.useState({});
     const composedRefs = useComposedRefs(forwardedRef, (node2) => setNode(node2));
     const layers = Array.from(context.layers);
     const [highestLayerWithOutsidePointerEventsDisabled] = [...context.layersWithOutsidePointerEventsDisabled].slice(-1);
@@ -23273,7 +23271,7 @@ var DismissableLayer = React9.forwardRef(
         onDismiss();
       }
     }, ownerDocument);
-    React9.useEffect(() => {
+    React8.useEffect(() => {
       if (!node) return;
       if (disableOutsidePointerEvents) {
         if (context.layersWithOutsidePointerEventsDisabled.size === 0) {
@@ -23290,7 +23288,7 @@ var DismissableLayer = React9.forwardRef(
         }
       };
     }, [node, ownerDocument, disableOutsidePointerEvents, context]);
-    React9.useEffect(() => {
+    React8.useEffect(() => {
       return () => {
         if (!node) return;
         context.layers.delete(node);
@@ -23298,12 +23296,12 @@ var DismissableLayer = React9.forwardRef(
         dispatchUpdate();
       };
     }, [node, context]);
-    React9.useEffect(() => {
+    React8.useEffect(() => {
       const handleUpdate = () => force({});
       document.addEventListener(CONTEXT_UPDATE, handleUpdate);
       return () => document.removeEventListener(CONTEXT_UPDATE, handleUpdate);
     }, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
       Primitive.div,
       {
         ...layerProps,
@@ -23324,11 +23322,11 @@ var DismissableLayer = React9.forwardRef(
 );
 DismissableLayer.displayName = DISMISSABLE_LAYER_NAME;
 var BRANCH_NAME = "DismissableLayerBranch";
-var DismissableLayerBranch = React9.forwardRef((props, forwardedRef) => {
-  const context = React9.useContext(DismissableLayerContext);
-  const ref = React9.useRef(null);
+var DismissableLayerBranch = React8.forwardRef((props, forwardedRef) => {
+  const context = React8.useContext(DismissableLayerContext);
+  const ref = React8.useRef(null);
   const composedRefs = useComposedRefs(forwardedRef, ref);
-  React9.useEffect(() => {
+  React8.useEffect(() => {
     const node = ref.current;
     if (node) {
       context.branches.add(node);
@@ -23337,15 +23335,15 @@ var DismissableLayerBranch = React9.forwardRef((props, forwardedRef) => {
       };
     }
   }, [context.branches]);
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Primitive.div, { ...props, ref: composedRefs });
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Primitive.div, { ...props, ref: composedRefs });
 });
 DismissableLayerBranch.displayName = BRANCH_NAME;
 function usePointerDownOutside(onPointerDownOutside, ownerDocument = globalThis?.document) {
   const handlePointerDownOutside = useCallbackRef(onPointerDownOutside);
-  const isPointerInsideReactTreeRef = React9.useRef(false);
-  const handleClickRef = React9.useRef(() => {
+  const isPointerInsideReactTreeRef = React8.useRef(false);
+  const handleClickRef = React8.useRef(() => {
   });
-  React9.useEffect(() => {
+  React8.useEffect(() => {
     const handlePointerDown = (event) => {
       if (event.target && !isPointerInsideReactTreeRef.current) {
         let handleAndDispatchPointerDownOutsideEvent2 = function() {
@@ -23386,8 +23384,8 @@ function usePointerDownOutside(onPointerDownOutside, ownerDocument = globalThis?
 }
 function useFocusOutside(onFocusOutside, ownerDocument = globalThis?.document) {
   const handleFocusOutside = useCallbackRef(onFocusOutside);
-  const isFocusInsideReactTreeRef = React9.useRef(false);
-  React9.useEffect(() => {
+  const isFocusInsideReactTreeRef = React8.useRef(false);
+  React8.useEffect(() => {
     const handleFocus = (event) => {
       if (event.target && !isFocusInsideReactTreeRef.current) {
         const eventDetail = { originalEvent: event };
@@ -23420,18 +23418,18 @@ function handleAndDispatchCustomEvent(name, handler, detail, { discrete }) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-id@1.1.1_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-id/dist/index.mjs
-var React11 = __toESM(require_react(), 1);
+var React10 = __toESM(require_react(), 1);
 
 // node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
-var React10 = __toESM(require_react(), 1);
-var useLayoutEffect2 = globalThis?.document ? React10.useLayoutEffect : () => {
+var React9 = __toESM(require_react(), 1);
+var useLayoutEffect2 = globalThis?.document ? React9.useLayoutEffect : () => {
 };
 
 // node_modules/.pnpm/@radix-ui+react-id@1.1.1_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-id/dist/index.mjs
-var useReactId = React11[" useId ".trim().toString()] || (() => void 0);
+var useReactId = React10[" useId ".trim().toString()] || (() => void 0);
 var count = 0;
 function useId(deterministicId) {
-  const [id, setId] = React11.useState(useReactId());
+  const [id, setId] = React10.useState(useReactId());
   useLayoutEffect2(() => {
     if (!deterministicId) setId((reactId) => reactId ?? String(count++));
   }, [deterministicId]);
@@ -23439,7 +23437,7 @@ function useId(deterministicId) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-popper@1.2.8_@types+react-dom@19.2.1_@types+react@19.2.1__@types+react@_5e23a2e04f687b9473cf38c895236d04/node_modules/@radix-ui/react-popper/dist/index.mjs
-var React15 = __toESM(require_react(), 1);
+var React14 = __toESM(require_react(), 1);
 
 // node_modules/.pnpm/@floating-ui+utils@0.2.10/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
 var sides = ["top", "right", "bottom", "left"];
@@ -25048,7 +25046,7 @@ var computePosition2 = (reference, floating, options) => {
 };
 
 // node_modules/.pnpm/@floating-ui+react-dom@2.1.6_react-dom@19.2.1_react@19.2.1__react@19.2.1/node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
-var React12 = __toESM(require_react(), 1);
+var React11 = __toESM(require_react(), 1);
 var import_react2 = __toESM(require_react(), 1);
 var ReactDOM3 = __toESM(require_react_dom(), 1);
 var isClient = typeof document !== "undefined";
@@ -25114,7 +25112,7 @@ function roundByDPR(element, value) {
   return Math.round(value * dpr) / dpr;
 }
 function useLatestRef(value) {
-  const ref = React12.useRef(value);
+  const ref = React11.useRef(value);
   index(() => {
     ref.current = value;
   });
@@ -25137,7 +25135,7 @@ function useFloating(options) {
     whileElementsMounted,
     open
   } = options;
-  const [data, setData] = React12.useState({
+  const [data, setData] = React11.useState({
     x: 0,
     y: 0,
     strategy,
@@ -25145,19 +25143,19 @@ function useFloating(options) {
     middlewareData: {},
     isPositioned: false
   });
-  const [latestMiddleware, setLatestMiddleware] = React12.useState(middleware);
+  const [latestMiddleware, setLatestMiddleware] = React11.useState(middleware);
   if (!deepEqual(latestMiddleware, middleware)) {
     setLatestMiddleware(middleware);
   }
-  const [_reference, _setReference] = React12.useState(null);
-  const [_floating, _setFloating] = React12.useState(null);
-  const setReference = React12.useCallback((node) => {
+  const [_reference, _setReference] = React11.useState(null);
+  const [_floating, _setFloating] = React11.useState(null);
+  const setReference = React11.useCallback((node) => {
     if (node !== referenceRef.current) {
       referenceRef.current = node;
       _setReference(node);
     }
   }, []);
-  const setFloating = React12.useCallback((node) => {
+  const setFloating = React11.useCallback((node) => {
     if (node !== floatingRef.current) {
       floatingRef.current = node;
       _setFloating(node);
@@ -25165,14 +25163,14 @@ function useFloating(options) {
   }, []);
   const referenceEl = externalReference || _reference;
   const floatingEl = externalFloating || _floating;
-  const referenceRef = React12.useRef(null);
-  const floatingRef = React12.useRef(null);
-  const dataRef = React12.useRef(data);
+  const referenceRef = React11.useRef(null);
+  const floatingRef = React11.useRef(null);
+  const dataRef = React11.useRef(data);
   const hasWhileElementsMounted = whileElementsMounted != null;
   const whileElementsMountedRef = useLatestRef(whileElementsMounted);
   const platformRef = useLatestRef(platform2);
   const openRef = useLatestRef(open);
-  const update = React12.useCallback(() => {
+  const update = React11.useCallback(() => {
     if (!referenceRef.current || !floatingRef.current) {
       return;
     }
@@ -25210,7 +25208,7 @@ function useFloating(options) {
       }));
     }
   }, [open]);
-  const isMountedRef = React12.useRef(false);
+  const isMountedRef = React11.useRef(false);
   index(() => {
     isMountedRef.current = true;
     return () => {
@@ -25227,17 +25225,17 @@ function useFloating(options) {
       update();
     }
   }, [referenceEl, floatingEl, update, whileElementsMountedRef, hasWhileElementsMounted]);
-  const refs = React12.useMemo(() => ({
+  const refs = React11.useMemo(() => ({
     reference: referenceRef,
     floating: floatingRef,
     setReference,
     setFloating
   }), [setReference, setFloating]);
-  const elements = React12.useMemo(() => ({
+  const elements = React11.useMemo(() => ({
     reference: referenceEl,
     floating: floatingEl
   }), [referenceEl, floatingEl]);
-  const floatingStyles = React12.useMemo(() => {
+  const floatingStyles = React11.useMemo(() => {
     const initialStyles = {
       position: strategy,
       left: 0,
@@ -25263,7 +25261,7 @@ function useFloating(options) {
       top: y
     };
   }, [strategy, transform, elements.floating, data.x, data.y]);
-  return React12.useMemo(() => ({
+  return React11.useMemo(() => ({
     ...data,
     update,
     refs,
@@ -25332,12 +25330,12 @@ var arrow3 = (options, deps) => ({
 });
 
 // node_modules/.pnpm/@radix-ui+react-arrow@1.1.7_@types+react-dom@19.2.1_@types+react@19.2.1__@types+react@1_b24b5dbb779f4d668717cf1f7775c03b/node_modules/@radix-ui/react-arrow/dist/index.mjs
-var React13 = __toESM(require_react(), 1);
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+var React12 = __toESM(require_react(), 1);
+var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
 var NAME = "Arrow";
-var Arrow = React13.forwardRef((props, forwardedRef) => {
+var Arrow = React12.forwardRef((props, forwardedRef) => {
   const { children, width = 10, height = 5, ...arrowProps } = props;
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
     Primitive.svg,
     {
       ...arrowProps,
@@ -25346,7 +25344,7 @@ var Arrow = React13.forwardRef((props, forwardedRef) => {
       height,
       viewBox: "0 0 30 10",
       preserveAspectRatio: "none",
-      children: props.asChild ? children : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("polygon", { points: "0,0 30,0 15,10" })
+      children: props.asChild ? children : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("polygon", { points: "0,0 30,0 15,10" })
     }
   );
 });
@@ -25354,9 +25352,9 @@ Arrow.displayName = NAME;
 var Root = Arrow;
 
 // node_modules/.pnpm/@radix-ui+react-use-size@1.1.1_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-use-size/dist/index.mjs
-var React14 = __toESM(require_react(), 1);
+var React13 = __toESM(require_react(), 1);
 function useSize(element) {
-  const [size4, setSize] = React14.useState(void 0);
+  const [size4, setSize] = React13.useState(void 0);
   useLayoutEffect2(() => {
     if (element) {
       setSize({ width: element.offsetWidth, height: element.offsetHeight });
@@ -25391,38 +25389,38 @@ function useSize(element) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-popper@1.2.8_@types+react-dom@19.2.1_@types+react@19.2.1__@types+react@_5e23a2e04f687b9473cf38c895236d04/node_modules/@radix-ui/react-popper/dist/index.mjs
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
 var POPPER_NAME = "Popper";
 var [createPopperContext, createPopperScope] = createContextScope(POPPER_NAME);
 var [PopperProvider, usePopperContext] = createPopperContext(POPPER_NAME);
 var Popper = (props) => {
   const { __scopePopper, children } = props;
-  const [anchor, setAnchor] = React15.useState(null);
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PopperProvider, { scope: __scopePopper, anchor, onAnchorChange: setAnchor, children });
+  const [anchor, setAnchor] = React14.useState(null);
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PopperProvider, { scope: __scopePopper, anchor, onAnchorChange: setAnchor, children });
 };
 Popper.displayName = POPPER_NAME;
 var ANCHOR_NAME = "PopperAnchor";
-var PopperAnchor = React15.forwardRef(
+var PopperAnchor = React14.forwardRef(
   (props, forwardedRef) => {
     const { __scopePopper, virtualRef, ...anchorProps } = props;
     const context = usePopperContext(ANCHOR_NAME, __scopePopper);
-    const ref = React15.useRef(null);
+    const ref = React14.useRef(null);
     const composedRefs = useComposedRefs(forwardedRef, ref);
-    const anchorRef = React15.useRef(null);
-    React15.useEffect(() => {
+    const anchorRef = React14.useRef(null);
+    React14.useEffect(() => {
       const previousAnchor = anchorRef.current;
       anchorRef.current = virtualRef?.current || ref.current;
       if (previousAnchor !== anchorRef.current) {
         context.onAnchorChange(anchorRef.current);
       }
     });
-    return virtualRef ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Primitive.div, { ...anchorProps, ref: composedRefs });
+    return virtualRef ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Primitive.div, { ...anchorProps, ref: composedRefs });
   }
 );
 PopperAnchor.displayName = ANCHOR_NAME;
 var CONTENT_NAME = "PopperContent";
 var [PopperContentProvider, useContentContext] = createPopperContext(CONTENT_NAME);
-var PopperContent = React15.forwardRef(
+var PopperContent = React14.forwardRef(
   (props, forwardedRef) => {
     const {
       __scopePopper,
@@ -25441,9 +25439,9 @@ var PopperContent = React15.forwardRef(
       ...contentProps
     } = props;
     const context = usePopperContext(CONTENT_NAME, __scopePopper);
-    const [content, setContent] = React15.useState(null);
+    const [content, setContent] = React14.useState(null);
     const composedRefs = useComposedRefs(forwardedRef, (node) => setContent(node));
-    const [arrow4, setArrow] = React15.useState(null);
+    const [arrow4, setArrow] = React14.useState(null);
     const arrowSize = useSize(arrow4);
     const arrowWidth = arrowSize?.width ?? 0;
     const arrowHeight = arrowSize?.height ?? 0;
@@ -25505,11 +25503,11 @@ var PopperContent = React15.forwardRef(
     const arrowX = middlewareData.arrow?.x;
     const arrowY = middlewareData.arrow?.y;
     const cannotCenterArrow = middlewareData.arrow?.centerOffset !== 0;
-    const [contentZIndex, setContentZIndex] = React15.useState();
+    const [contentZIndex, setContentZIndex] = React14.useState();
     useLayoutEffect2(() => {
       if (content) setContentZIndex(window.getComputedStyle(content).zIndex);
     }, [content]);
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       "div",
       {
         ref: refs.setFloating,
@@ -25533,7 +25531,7 @@ var PopperContent = React15.forwardRef(
           }
         },
         dir: props.dir,
-        children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           PopperContentProvider,
           {
             scope: __scopePopper,
@@ -25542,7 +25540,7 @@ var PopperContent = React15.forwardRef(
             arrowX,
             arrowY,
             shouldHideArrow: cannotCenterArrow,
-            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               Primitive.div,
               {
                 "data-side": placedSide,
@@ -25571,7 +25569,7 @@ var OPPOSITE_SIDE = {
   bottom: "top",
   left: "right"
 };
-var PopperArrow = React15.forwardRef(function PopperArrow2(props, forwardedRef) {
+var PopperArrow = React14.forwardRef(function PopperArrow2(props, forwardedRef) {
   const { __scopePopper, ...arrowProps } = props;
   const contentContext = useContentContext(ARROW_NAME, __scopePopper);
   const baseSide = OPPOSITE_SIDE[contentContext.placedSide];
@@ -25579,7 +25577,7 @@ var PopperArrow = React15.forwardRef(function PopperArrow2(props, forwardedRef) 
     // we have to use an extra wrapper because `ResizeObserver` (used by `useSize`)
     // doesn't report size as we'd expect on SVG elements.
     // it reports their bounding box which is effectively the largest path inside the SVG.
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       "span",
       {
         ref: contentContext.onArrowChange,
@@ -25602,7 +25600,7 @@ var PopperArrow = React15.forwardRef(function PopperArrow2(props, forwardedRef) 
           }[contentContext.placedSide],
           visibility: contentContext.shouldHideArrow ? "hidden" : void 0
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           Root,
           {
             ...arrowProps,
@@ -25663,24 +25661,24 @@ var Content = PopperContent;
 var Arrow2 = PopperArrow;
 
 // node_modules/.pnpm/@radix-ui+react-portal@1.1.9_@types+react-dom@19.2.1_@types+react@19.2.1__@types+react@_5b1abae55dcad04a03fcde0542accb41/node_modules/@radix-ui/react-portal/dist/index.mjs
-var React16 = __toESM(require_react(), 1);
+var React15 = __toESM(require_react(), 1);
 var import_react_dom3 = __toESM(require_react_dom(), 1);
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 var PORTAL_NAME = "Portal";
-var Portal = React16.forwardRef((props, forwardedRef) => {
+var Portal = React15.forwardRef((props, forwardedRef) => {
   const { container: containerProp, ...portalProps } = props;
-  const [mounted, setMounted] = React16.useState(false);
+  const [mounted, setMounted] = React15.useState(false);
   useLayoutEffect2(() => setMounted(true), []);
   const container = containerProp || mounted && globalThis?.document?.body;
-  return container ? import_react_dom3.default.createPortal(/* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Primitive.div, { ...portalProps, ref: forwardedRef }), container) : null;
+  return container ? import_react_dom3.default.createPortal(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Primitive.div, { ...portalProps, ref: forwardedRef }), container) : null;
 });
 Portal.displayName = PORTAL_NAME;
 
 // node_modules/.pnpm/@radix-ui+react-presence@1.1.5_@types+react-dom@19.2.1_@types+react@19.2.1__@types+reac_fa36b7159a01b20626e7797896134587/node_modules/@radix-ui/react-presence/dist/index.mjs
 var React22 = __toESM(require_react(), 1);
-var React17 = __toESM(require_react(), 1);
+var React16 = __toESM(require_react(), 1);
 function useStateMachine(initialState, machine) {
-  return React17.useReducer((state, event) => {
+  return React16.useReducer((state, event) => {
     const nextState = machine[state][event];
     return nextState ?? state;
   }, initialState);
@@ -25803,9 +25801,9 @@ function getElementRef2(element) {
 }
 
 // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.2.2_@types+react@19.2.1_react@19.2.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
-var React18 = __toESM(require_react(), 1);
+var React17 = __toESM(require_react(), 1);
 var React23 = __toESM(require_react(), 1);
-var useInsertionEffect = React18[" useInsertionEffect ".trim().toString()] || useLayoutEffect2;
+var useInsertionEffect = React17[" useInsertionEffect ".trim().toString()] || useLayoutEffect2;
 function useControllableState({
   prop,
   defaultProp,
@@ -25820,8 +25818,8 @@ function useControllableState({
   const isControlled = prop !== void 0;
   const value = isControlled ? prop : uncontrolledProp;
   if (true) {
-    const isControlledRef = React18.useRef(prop !== void 0);
-    React18.useEffect(() => {
+    const isControlledRef = React17.useRef(prop !== void 0);
+    React17.useEffect(() => {
       const wasControlled = isControlledRef.current;
       if (wasControlled !== isControlled) {
         const from = wasControlled ? "controlled" : "uncontrolled";
@@ -25833,7 +25831,7 @@ function useControllableState({
       isControlledRef.current = isControlled;
     }, [isControlled, caller]);
   }
-  const setValue = React18.useCallback(
+  const setValue = React17.useCallback(
     (nextValue) => {
       if (isControlled) {
         const value2 = isFunction(nextValue) ? nextValue(prop) : nextValue;
@@ -25852,13 +25850,13 @@ function useUncontrolledState({
   defaultProp,
   onChange
 }) {
-  const [value, setValue] = React18.useState(defaultProp);
-  const prevValueRef = React18.useRef(value);
-  const onChangeRef = React18.useRef(onChange);
+  const [value, setValue] = React17.useState(defaultProp);
+  const prevValueRef = React17.useRef(value);
+  const onChangeRef = React17.useRef(onChange);
   useInsertionEffect(() => {
     onChangeRef.current = onChange;
   }, [onChange]);
-  React18.useEffect(() => {
+  React17.useEffect(() => {
     if (prevValueRef.current !== value) {
       onChangeRef.current?.(value);
       prevValueRef.current = value;
@@ -25872,8 +25870,8 @@ function isFunction(value) {
 var SYNC_STATE = Symbol("RADIX:SYNC_STATE");
 
 // node_modules/.pnpm/@radix-ui+react-visually-hidden@1.2.3_@types+react-dom@19.2.1_@types+react@19.2.1__@typ_446f2dde805ead628b29c933c2a72923/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs
-var React19 = __toESM(require_react(), 1);
-var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+var React18 = __toESM(require_react(), 1);
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 var VISUALLY_HIDDEN_STYLES = Object.freeze({
   // See: https://github.com/twbs/bootstrap/blob/main/scss/mixins/_visually-hidden.scss
   position: "absolute",
@@ -25888,9 +25886,9 @@ var VISUALLY_HIDDEN_STYLES = Object.freeze({
   wordWrap: "normal"
 });
 var NAME2 = "VisuallyHidden";
-var VisuallyHidden = React19.forwardRef(
+var VisuallyHidden = React18.forwardRef(
   (props, forwardedRef) => {
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
       Primitive.span,
       {
         ...props,
@@ -25904,7 +25902,7 @@ VisuallyHidden.displayName = NAME2;
 var Root3 = VisuallyHidden;
 
 // node_modules/.pnpm/@radix-ui+react-tooltip@1.2.8_@types+react-dom@19.2.1_@types+react@19.2.1__@types+react_cf38e8bef4fd3f50a3a3839d1868f5b4/node_modules/@radix-ui/react-tooltip/dist/index.mjs
-var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
 var [createTooltipContext, createTooltipScope] = createContextScope("Tooltip", [
   createPopperScope
 ]);
@@ -25921,24 +25919,24 @@ var TooltipProvider = (props) => {
     disableHoverableContent = false,
     children
   } = props;
-  const isOpenDelayedRef = React20.useRef(true);
-  const isPointerInTransitRef = React20.useRef(false);
-  const skipDelayTimerRef = React20.useRef(0);
-  React20.useEffect(() => {
+  const isOpenDelayedRef = React19.useRef(true);
+  const isPointerInTransitRef = React19.useRef(false);
+  const skipDelayTimerRef = React19.useRef(0);
+  React19.useEffect(() => {
     const skipDelayTimer = skipDelayTimerRef.current;
     return () => window.clearTimeout(skipDelayTimer);
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     TooltipProviderContextProvider,
     {
       scope: __scopeTooltip,
       isOpenDelayedRef,
       delayDuration,
-      onOpen: React20.useCallback(() => {
+      onOpen: React19.useCallback(() => {
         window.clearTimeout(skipDelayTimerRef.current);
         isOpenDelayedRef.current = false;
       }, []),
-      onClose: React20.useCallback(() => {
+      onClose: React19.useCallback(() => {
         window.clearTimeout(skipDelayTimerRef.current);
         skipDelayTimerRef.current = window.setTimeout(
           () => isOpenDelayedRef.current = true,
@@ -25946,7 +25944,7 @@ var TooltipProvider = (props) => {
         );
       }, [skipDelayDuration]),
       isPointerInTransitRef,
-      onPointerInTransitChange: React20.useCallback((inTransit) => {
+      onPointerInTransitChange: React19.useCallback((inTransit) => {
         isPointerInTransitRef.current = inTransit;
       }, []),
       disableHoverableContent,
@@ -25969,12 +25967,12 @@ var Tooltip = (props) => {
   } = props;
   const providerContext = useTooltipProviderContext(TOOLTIP_NAME, props.__scopeTooltip);
   const popperScope = usePopperScope(__scopeTooltip);
-  const [trigger, setTrigger] = React20.useState(null);
+  const [trigger, setTrigger] = React19.useState(null);
   const contentId = useId();
-  const openTimerRef = React20.useRef(0);
+  const openTimerRef = React19.useRef(0);
   const disableHoverableContent = disableHoverableContentProp ?? providerContext.disableHoverableContent;
   const delayDuration = delayDurationProp ?? providerContext.delayDuration;
-  const wasOpenDelayedRef = React20.useRef(false);
+  const wasOpenDelayedRef = React19.useRef(false);
   const [open, setOpen] = useControllableState({
     prop: openProp,
     defaultProp: defaultOpen ?? false,
@@ -25989,21 +25987,21 @@ var Tooltip = (props) => {
     },
     caller: TOOLTIP_NAME
   });
-  const stateAttribute = React20.useMemo(() => {
+  const stateAttribute = React19.useMemo(() => {
     return open ? wasOpenDelayedRef.current ? "delayed-open" : "instant-open" : "closed";
   }, [open]);
-  const handleOpen = React20.useCallback(() => {
+  const handleOpen = React19.useCallback(() => {
     window.clearTimeout(openTimerRef.current);
     openTimerRef.current = 0;
     wasOpenDelayedRef.current = false;
     setOpen(true);
   }, [setOpen]);
-  const handleClose = React20.useCallback(() => {
+  const handleClose = React19.useCallback(() => {
     window.clearTimeout(openTimerRef.current);
     openTimerRef.current = 0;
     setOpen(false);
   }, [setOpen]);
-  const handleDelayedOpen = React20.useCallback(() => {
+  const handleDelayedOpen = React19.useCallback(() => {
     window.clearTimeout(openTimerRef.current);
     openTimerRef.current = window.setTimeout(() => {
       wasOpenDelayedRef.current = true;
@@ -26011,7 +26009,7 @@ var Tooltip = (props) => {
       openTimerRef.current = 0;
     }, delayDuration);
   }, [delayDuration, setOpen]);
-  React20.useEffect(() => {
+  React19.useEffect(() => {
     return () => {
       if (openTimerRef.current) {
         window.clearTimeout(openTimerRef.current);
@@ -26019,7 +26017,7 @@ var Tooltip = (props) => {
       }
     };
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Root2, { ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Root2, { ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     TooltipContextProvider,
     {
       scope: __scopeTooltip,
@@ -26028,11 +26026,11 @@ var Tooltip = (props) => {
       stateAttribute,
       trigger,
       onTriggerChange: setTrigger,
-      onTriggerEnter: React20.useCallback(() => {
+      onTriggerEnter: React19.useCallback(() => {
         if (providerContext.isOpenDelayedRef.current) handleDelayedOpen();
         else handleOpen();
       }, [providerContext.isOpenDelayedRef, handleDelayedOpen, handleOpen]),
-      onTriggerLeave: React20.useCallback(() => {
+      onTriggerLeave: React19.useCallback(() => {
         if (disableHoverableContent) {
           handleClose();
         } else {
@@ -26049,21 +26047,21 @@ var Tooltip = (props) => {
 };
 Tooltip.displayName = TOOLTIP_NAME;
 var TRIGGER_NAME = "TooltipTrigger";
-var TooltipTrigger = React20.forwardRef(
+var TooltipTrigger = React19.forwardRef(
   (props, forwardedRef) => {
     const { __scopeTooltip, ...triggerProps } = props;
     const context = useTooltipContext(TRIGGER_NAME, __scopeTooltip);
     const providerContext = useTooltipProviderContext(TRIGGER_NAME, __scopeTooltip);
     const popperScope = usePopperScope(__scopeTooltip);
-    const ref = React20.useRef(null);
+    const ref = React19.useRef(null);
     const composedRefs = useComposedRefs(forwardedRef, ref, context.onTriggerChange);
-    const isPointerDownRef = React20.useRef(false);
-    const hasPointerMoveOpenedRef = React20.useRef(false);
-    const handlePointerUp = React20.useCallback(() => isPointerDownRef.current = false, []);
-    React20.useEffect(() => {
+    const isPointerDownRef = React19.useRef(false);
+    const hasPointerMoveOpenedRef = React19.useRef(false);
+    const handlePointerUp = React19.useCallback(() => isPointerDownRef.current = false, []);
+    React19.useEffect(() => {
       return () => document.removeEventListener("pointerup", handlePointerUp);
     }, [handlePointerUp]);
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Anchor, { asChild: true, ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Anchor, { asChild: true, ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       Primitive.button,
       {
         "aria-describedby": context.open ? context.contentId : void 0,
@@ -26105,32 +26103,32 @@ var [PortalProvider, usePortalContext] = createTooltipContext(PORTAL_NAME2, {
 var TooltipPortal = (props) => {
   const { __scopeTooltip, forceMount, children, container } = props;
   const context = useTooltipContext(PORTAL_NAME2, __scopeTooltip);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(PortalProvider, { scope: __scopeTooltip, forceMount, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Presence, { present: forceMount || context.open, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Portal, { asChild: true, container, children }) }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PortalProvider, { scope: __scopeTooltip, forceMount, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Presence, { present: forceMount || context.open, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Portal, { asChild: true, container, children }) }) });
 };
 TooltipPortal.displayName = PORTAL_NAME2;
 var CONTENT_NAME2 = "TooltipContent";
-var TooltipContent = React20.forwardRef(
+var TooltipContent = React19.forwardRef(
   (props, forwardedRef) => {
     const portalContext = usePortalContext(CONTENT_NAME2, props.__scopeTooltip);
     const { forceMount = portalContext.forceMount, side = "top", ...contentProps } = props;
     const context = useTooltipContext(CONTENT_NAME2, props.__scopeTooltip);
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Presence, { present: forceMount || context.open, children: context.disableHoverableContent ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(TooltipContentImpl, { side, ...contentProps, ref: forwardedRef }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(TooltipContentHoverable, { side, ...contentProps, ref: forwardedRef }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Presence, { present: forceMount || context.open, children: context.disableHoverableContent ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TooltipContentImpl, { side, ...contentProps, ref: forwardedRef }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TooltipContentHoverable, { side, ...contentProps, ref: forwardedRef }) });
   }
 );
-var TooltipContentHoverable = React20.forwardRef((props, forwardedRef) => {
+var TooltipContentHoverable = React19.forwardRef((props, forwardedRef) => {
   const context = useTooltipContext(CONTENT_NAME2, props.__scopeTooltip);
   const providerContext = useTooltipProviderContext(CONTENT_NAME2, props.__scopeTooltip);
-  const ref = React20.useRef(null);
+  const ref = React19.useRef(null);
   const composedRefs = useComposedRefs(forwardedRef, ref);
-  const [pointerGraceArea, setPointerGraceArea] = React20.useState(null);
+  const [pointerGraceArea, setPointerGraceArea] = React19.useState(null);
   const { trigger, onClose } = context;
   const content = ref.current;
   const { onPointerInTransitChange } = providerContext;
-  const handleRemoveGraceArea = React20.useCallback(() => {
+  const handleRemoveGraceArea = React19.useCallback(() => {
     setPointerGraceArea(null);
     onPointerInTransitChange(false);
   }, [onPointerInTransitChange]);
-  const handleCreateGraceArea = React20.useCallback(
+  const handleCreateGraceArea = React19.useCallback(
     (event, hoverTarget) => {
       const currentTarget = event.currentTarget;
       const exitPoint = { x: event.clientX, y: event.clientY };
@@ -26143,10 +26141,10 @@ var TooltipContentHoverable = React20.forwardRef((props, forwardedRef) => {
     },
     [onPointerInTransitChange]
   );
-  React20.useEffect(() => {
+  React19.useEffect(() => {
     return () => handleRemoveGraceArea();
   }, [handleRemoveGraceArea]);
-  React20.useEffect(() => {
+  React19.useEffect(() => {
     if (trigger && content) {
       const handleTriggerLeave = (event) => handleCreateGraceArea(event, content);
       const handleContentLeave = (event) => handleCreateGraceArea(event, trigger);
@@ -26158,7 +26156,7 @@ var TooltipContentHoverable = React20.forwardRef((props, forwardedRef) => {
       };
     }
   }, [trigger, content, handleCreateGraceArea, handleRemoveGraceArea]);
-  React20.useEffect(() => {
+  React19.useEffect(() => {
     if (pointerGraceArea) {
       const handleTrackPointerGrace = (event) => {
         const target = event.target;
@@ -26176,11 +26174,11 @@ var TooltipContentHoverable = React20.forwardRef((props, forwardedRef) => {
       return () => document.removeEventListener("pointermove", handleTrackPointerGrace);
     }
   }, [trigger, content, pointerGraceArea, onClose, handleRemoveGraceArea]);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(TooltipContentImpl, { ...props, ref: composedRefs });
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TooltipContentImpl, { ...props, ref: composedRefs });
 });
 var [VisuallyHiddenContentContextProvider, useVisuallyHiddenContentContext] = createTooltipContext(TOOLTIP_NAME, { isInside: false });
 var Slottable = createSlottable("TooltipContent");
-var TooltipContentImpl = React20.forwardRef(
+var TooltipContentImpl = React19.forwardRef(
   (props, forwardedRef) => {
     const {
       __scopeTooltip,
@@ -26193,11 +26191,11 @@ var TooltipContentImpl = React20.forwardRef(
     const context = useTooltipContext(CONTENT_NAME2, __scopeTooltip);
     const popperScope = usePopperScope(__scopeTooltip);
     const { onClose } = context;
-    React20.useEffect(() => {
+    React19.useEffect(() => {
       document.addEventListener(TOOLTIP_OPEN, onClose);
       return () => document.removeEventListener(TOOLTIP_OPEN, onClose);
     }, [onClose]);
-    React20.useEffect(() => {
+    React19.useEffect(() => {
       if (context.trigger) {
         const handleScroll = (event) => {
           const target = event.target;
@@ -26207,7 +26205,7 @@ var TooltipContentImpl = React20.forwardRef(
         return () => window.removeEventListener("scroll", handleScroll, { capture: true });
       }
     }, [context.trigger, onClose]);
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       DismissableLayer,
       {
         asChild: true,
@@ -26216,7 +26214,7 @@ var TooltipContentImpl = React20.forwardRef(
         onPointerDownOutside,
         onFocusOutside: (event) => event.preventDefault(),
         onDismiss: onClose,
-        children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
           Content,
           {
             "data-state": context.stateAttribute,
@@ -26235,8 +26233,8 @@ var TooltipContentImpl = React20.forwardRef(
               }
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Slottable, { children }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(VisuallyHiddenContentContextProvider, { scope: __scopeTooltip, isInside: true, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Root3, { id: context.contentId, role: "tooltip", children: ariaLabel || children }) })
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Slottable, { children }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(VisuallyHiddenContentContextProvider, { scope: __scopeTooltip, isInside: true, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Root3, { id: context.contentId, role: "tooltip", children: ariaLabel || children }) })
             ]
           }
         )
@@ -26246,7 +26244,7 @@ var TooltipContentImpl = React20.forwardRef(
 );
 TooltipContent.displayName = CONTENT_NAME2;
 var ARROW_NAME2 = "TooltipArrow";
-var TooltipArrow = React20.forwardRef(
+var TooltipArrow = React19.forwardRef(
   (props, forwardedRef) => {
     const { __scopeTooltip, ...arrowProps } = props;
     const popperScope = usePopperScope(__scopeTooltip);
@@ -26254,7 +26252,7 @@ var TooltipArrow = React20.forwardRef(
       ARROW_NAME2,
       __scopeTooltip
     );
-    return visuallyHiddenContentContext.isInside ? null : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Arrow2, { ...popperScope, ...arrowProps, ref: forwardedRef });
+    return visuallyHiddenContentContext.isInside ? null : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Arrow2, { ...popperScope, ...arrowProps, ref: forwardedRef });
   }
 );
 TooltipArrow.displayName = ARROW_NAME2;
@@ -29353,11 +29351,12 @@ function titleCase(str) {
 }
 
 // client/src/components/ui/tooltip.tsx
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
 function TooltipProvider2({
   delayDuration = 0,
   ...props
 }) {
-  return /* @__PURE__ */ React21.createElement(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
     Provider,
     {
       "data-slot": "tooltip-provider",
@@ -29366,9 +29365,6 @@ function TooltipProvider2({
     }
   );
 }
-
-// client/src/components/ui/button.tsx
-var React24 = __toESM(require_react(), 1);
 
 // node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
 var falsyToString = (value) => typeof value === "boolean" ? `${value}` : value === 0 ? "0" : value;
@@ -29413,6 +29409,7 @@ var cva = (base, config) => (props) => {
 };
 
 // client/src/components/ui/button.tsx
+var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
 var buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
@@ -29448,7 +29445,7 @@ function Button({
   ...props
 }) {
   const Comp = asChild ? Slot : "button";
-  return /* @__PURE__ */ React24.createElement(
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
     Comp,
     {
       "data-slot": "button",
@@ -29459,9 +29456,9 @@ function Button({
 }
 
 // client/src/components/ui/card.tsx
-var React25 = __toESM(require_react(), 1);
+var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
 function Card({ className, ...props }) {
-  return /* @__PURE__ */ React25.createElement(
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
     "div",
     {
       "data-slot": "card",
@@ -29474,7 +29471,7 @@ function Card({ className, ...props }) {
   );
 }
 function CardContent({ className, ...props }) {
-  return /* @__PURE__ */ React25.createElement(
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
     "div",
     {
       "data-slot": "card-content",
@@ -29835,15 +29832,15 @@ function parse(input, loose) {
 }
 
 // node_modules/.pnpm/wouter@3.7.1_patch_hash=4e16e6ff3fde7d6c1024d3e0c8605dc9eb6afb690d0d49958c2f449091813072_react@19.2.1/node_modules/wouter/esm/react-deps.js
-var React26 = __toESM(require_react(), 1);
+var React20 = __toESM(require_react(), 1);
 var import_react5 = __toESM(require_react(), 1);
 var import_shim = __toESM(require_shim(), 1);
-var useBuiltinInsertionEffect = React26["useInsertionEffect"];
+var useBuiltinInsertionEffect = React20["useInsertionEffect"];
 var canUseDOM2 = !!(typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined");
-var useIsomorphicLayoutEffect = canUseDOM2 ? React26.useLayoutEffect : React26.useEffect;
+var useIsomorphicLayoutEffect = canUseDOM2 ? React20.useLayoutEffect : React20.useEffect;
 var useInsertionEffect3 = useBuiltinInsertionEffect || useIsomorphicLayoutEffect;
 var useEvent = (fn) => {
-  const ref = React26.useRef([fn, (...args) => ref[0](...args)]).current;
+  const ref = React20.useRef([fn, (...args) => ref[0](...args)]).current;
   useInsertionEffect3(() => {
     ref[0] = fn;
   });
@@ -30079,24 +30076,41 @@ var Switch = ({ children, location: location2 }) => {
 };
 
 // client/src/pages/NotFound.tsx
+var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
 function NotFound() {
   const [, setLocation] = useLocation();
   const handleGoHome = () => {
     setLocation("/");
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100" }, /* @__PURE__ */ React.createElement(Card, { className: "w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm" }, /* @__PURE__ */ React.createElement(CardContent, { className: "pt-8 pb-8 text-center" }, /* @__PURE__ */ React.createElement("div", { className: "flex justify-center mb-6" }, /* @__PURE__ */ React.createElement("div", { className: "relative" }, /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 bg-red-100 rounded-full animate-pulse" }), /* @__PURE__ */ React.createElement(CircleAlert, { className: "relative h-16 w-16 text-red-500" }))), /* @__PURE__ */ React.createElement("h1", { className: "text-4xl font-bold text-slate-900 mb-2" }, "404"), /* @__PURE__ */ React.createElement("h2", { className: "text-xl font-semibold text-slate-700 mb-4" }, "Page Not Found"), /* @__PURE__ */ React.createElement("p", { className: "text-slate-600 mb-8 leading-relaxed" }, "Sorry, the page you are looking for doesn't exist.", /* @__PURE__ */ React.createElement("br", null), "It may have been moved or deleted."), /* @__PURE__ */ React.createElement("div", { className: "flex flex-col sm:flex-row gap-3 justify-center" }, /* @__PURE__ */ React.createElement(
-    Button,
-    {
-      onClick: handleGoHome,
-      className: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-    },
-    /* @__PURE__ */ React.createElement(House, { className: "w-4 h-4 mr-2" }),
-    "Go Home"
-  )))));
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Card, { className: "w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(CardContent, { className: "pt-8 pb-8 text-center", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex justify-center mb-6", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "relative", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "absolute inset-0 bg-red-100 rounded-full animate-pulse" }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CircleAlert, { className: "relative h-16 w-16 text-red-500" })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h1", { className: "text-4xl font-bold text-slate-900 mb-2", children: "404" }),
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { className: "text-xl font-semibold text-slate-700 mb-4", children: "Page Not Found" }),
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "text-slate-600 mb-8 leading-relaxed", children: [
+      "Sorry, the page you are looking for doesn't exist.",
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("br", {}),
+      "It may have been moved or deleted."
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex flex-col sm:flex-row gap-3 justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+      Button,
+      {
+        onClick: handleGoHome,
+        className: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg",
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(House, { className: "w-4 h-4 mr-2" }),
+          "Go Home"
+        ]
+      }
+    ) })
+  ] }) }) });
 }
 
 // client/src/components/ErrorBoundary.tsx
 var import_react6 = __toESM(require_react(), 1);
+var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
 var ErrorBoundary = class extends import_react6.Component {
   constructor(props) {
     super(props);
@@ -30107,25 +30121,32 @@ var ErrorBoundary = class extends import_react6.Component {
   }
   render() {
     if (this.state.hasError) {
-      return /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-center min-h-screen p-8 bg-background" }, /* @__PURE__ */ React.createElement("div", { className: "flex flex-col items-center w-full max-w-2xl p-8" }, /* @__PURE__ */ React.createElement(
-        TriangleAlert,
-        {
-          size: 48,
-          className: "text-destructive mb-6 flex-shrink-0"
-        }
-      ), /* @__PURE__ */ React.createElement("h2", { className: "text-xl mb-4" }, "An unexpected error occurred."), /* @__PURE__ */ React.createElement("div", { className: "p-4 w-full rounded bg-muted overflow-auto mb-6" }, /* @__PURE__ */ React.createElement("pre", { className: "text-sm text-muted-foreground whitespace-break-spaces" }, this.state.error?.stack)), /* @__PURE__ */ React.createElement(
-        "button",
-        {
-          onClick: () => window.location.reload(),
-          className: cn2(
-            "flex items-center gap-2 px-4 py-2 rounded-lg",
-            "bg-primary text-primary-foreground",
-            "hover:opacity-90 cursor-pointer"
-          )
-        },
-        /* @__PURE__ */ React.createElement(RotateCcw, { size: 16 }),
-        "Reload Page"
-      )));
+      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "flex items-center justify-center min-h-screen p-8 bg-background", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex flex-col items-center w-full max-w-2xl p-8", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+          TriangleAlert,
+          {
+            size: 48,
+            className: "text-destructive mb-6 flex-shrink-0"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("h2", { className: "text-xl mb-4", children: "An unexpected error occurred." }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p-4 w-full rounded bg-muted overflow-auto mb-6", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("pre", { className: "text-sm text-muted-foreground whitespace-break-spaces", children: this.state.error?.stack }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+          "button",
+          {
+            onClick: () => window.location.reload(),
+            className: cn2(
+              "flex items-center gap-2 px-4 py-2 rounded-lg",
+              "bg-primary text-primary-foreground",
+              "hover:opacity-90 cursor-pointer"
+            ),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RotateCcw, { size: 16 }),
+              "Reload Page"
+            ]
+          }
+        )
+      ] }) });
     }
     return this.props.children;
   }
@@ -30134,6 +30155,7 @@ var ErrorBoundary_default = ErrorBoundary;
 
 // client/src/contexts/ThemeContext.tsx
 var import_react7 = __toESM(require_react(), 1);
+var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
 var ThemeContext = (0, import_react7.createContext)(void 0);
 function ThemeProvider({
   children,
@@ -30161,11 +30183,15 @@ function ThemeProvider({
   const toggleTheme = switchable ? () => {
     setTheme((prev) => prev === "light" ? "dark" : "light");
   } : void 0;
-  return /* @__PURE__ */ import_react7.default.createElement(ThemeContext.Provider, { value: { theme, toggleTheme, switchable } }, children);
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(ThemeContext.Provider, { value: { theme, toggleTheme, switchable }, children });
 }
+
+// client/src/pages/Home.tsx
+var import_react9 = __toESM(require_react(), 1);
 
 // client/src/components/Navbar.tsx
 var import_react8 = __toESM(require_react(), 1);
+var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
 var navLinks = [
   { label: "Home", href: "/" },
   { label: "Search", href: "/search" },
@@ -30179,38 +30205,57 @@ function Navbar() {
   (0, import_react8.useEffect)(() => {
     setMenuOpen(false);
   }, [location2]);
-  return /* @__PURE__ */ React.createElement("header", { className: "site-header" }, /* @__PURE__ */ React.createElement("a", { href: "#main-content", className: "skip-link" }, "Skip to content"), /* @__PURE__ */ React.createElement("nav", { className: "site-nav", "aria-label": "Primary navigation" }, /* @__PURE__ */ React.createElement(Link, { href: "/", className: "brand-link", "aria-label": "MyCureHope home" }, /* @__PURE__ */ React.createElement("img", { src: "/logo.png", alt: "", className: "brand-mark" }), /* @__PURE__ */ React.createElement("span", { className: "brand-wordmark" }, "MyCure", /* @__PURE__ */ React.createElement("span", null, "Hope"))), /* @__PURE__ */ React.createElement("div", { className: "nav-links" }, navLinks.map((link) => /* @__PURE__ */ React.createElement(
-    Link,
-    {
-      key: link.href,
-      href: link.href,
-      className: `nav-link ${location2 === link.href ? "is-active" : ""}`,
-      "aria-current": location2 === link.href ? "page" : void 0
-    },
-    link.label
-  ))), /* @__PURE__ */ React.createElement(Link, { href: "/search", className: "nav-cta" }, /* @__PURE__ */ React.createElement(Search, { size: 17, "aria-hidden": "true" }), "Search"), /* @__PURE__ */ React.createElement(
-    "button",
-    {
-      type: "button",
-      className: "mobile-menu-button",
-      onClick: () => setMenuOpen((open) => !open),
-      "aria-label": menuOpen ? "Close navigation menu" : "Open navigation menu",
-      "aria-expanded": menuOpen
-    },
-    menuOpen ? /* @__PURE__ */ React.createElement(X, { size: 22 }) : /* @__PURE__ */ React.createElement(Menu, { size: 22 })
-  )), menuOpen && /* @__PURE__ */ React.createElement("div", { className: "mobile-menu" }, navLinks.map((link) => /* @__PURE__ */ React.createElement(
-    Link,
-    {
-      key: link.href,
-      href: link.href,
-      className: `mobile-nav-link ${location2 === link.href ? "is-active" : ""}`,
-      "aria-current": location2 === link.href ? "page" : void 0
-    },
-    link.label
-  ))));
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("header", { className: "site-header", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("a", { href: "#main-content", className: "skip-link", children: "Skip to content" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("nav", { className: "site-nav", "aria-label": "Primary navigation", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(Link, { href: "/", className: "brand-link", "aria-label": "MyCureHope home", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("img", { src: "/logo.png", alt: "", className: "brand-mark" }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("span", { className: "brand-wordmark", children: [
+          "MyCure",
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: "Hope" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "nav-links", children: navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+        Link,
+        {
+          href: link.href,
+          className: `nav-link ${location2 === link.href ? "is-active" : ""}`,
+          "aria-current": location2 === link.href ? "page" : void 0,
+          children: link.label
+        },
+        link.href
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(Link, { href: "/search", className: "nav-cta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Search, { size: 17, "aria-hidden": "true" }),
+        "Search"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "mobile-menu-button",
+          onClick: () => setMenuOpen((open) => !open),
+          "aria-label": menuOpen ? "Close navigation menu" : "Open navigation menu",
+          "aria-expanded": menuOpen,
+          children: menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(X, { size: 22 }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Menu, { size: 22 })
+        }
+      )
+    ] }),
+    menuOpen && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "mobile-menu", children: navLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+      Link,
+      {
+        href: link.href,
+        className: `mobile-nav-link ${location2 === link.href ? "is-active" : ""}`,
+        "aria-current": location2 === link.href ? "page" : void 0,
+        children: link.label
+      },
+      link.href
+    )) })
+  ] });
 }
 
 // client/src/components/Footer.tsx
+var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
 var navLinks2 = [
   { label: "Search database", href: "/search" },
   { label: "About", href: "/about" },
@@ -30218,40 +30263,211 @@ var navLinks2 = [
   { label: "Get involved", href: "/get-involved" }
 ];
 function Footer() {
-  return /* @__PURE__ */ React.createElement("footer", { className: "site-footer" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell footer-grid" }, /* @__PURE__ */ React.createElement("div", { className: "footer-brand" }, /* @__PURE__ */ React.createElement(Link, { href: "/", className: "brand-link brand-link-footer" }, /* @__PURE__ */ React.createElement("img", { src: "/logo.png", alt: "", className: "brand-mark" }), /* @__PURE__ */ React.createElement("span", { className: "brand-wordmark" }, "MyCure", /* @__PURE__ */ React.createElement("span", null, "Hope"))), /* @__PURE__ */ React.createElement("p", null, "A nonprofit medical information platform helping patients, families, and caregivers search accredited treatment data with clarity."), /* @__PURE__ */ React.createElement("p", { className: "footer-disclaimer" }, "Medical disclaimer: MyCureHope is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment.")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "footer-heading" }, "Explore"), /* @__PURE__ */ React.createElement("ul", { className: "footer-list" }, navLinks2.map((link) => /* @__PURE__ */ React.createElement("li", { key: link.href }, /* @__PURE__ */ React.createElement(Link, { href: link.href }, link.label))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "footer-heading" }, "Contact"), /* @__PURE__ */ React.createElement("ul", { className: "footer-list" }, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("a", { href: "mailto:contact@mycurehope.org" }, "contact@mycurehope.org")), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("a", { href: "mailto:info@mycurehope.org" }, "info@mycurehope.org"))))), /* @__PURE__ */ React.createElement("div", { className: "footer-bottom section-shell" }, /* @__PURE__ */ React.createElement("span", null, "\xA9 ", (/* @__PURE__ */ new Date()).getFullYear(), " MyCureHope. All rights reserved."), /* @__PURE__ */ React.createElement("span", null, "FDA, NIH, Health.gov, and NLM source aggregation.")));
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("footer", { className: "site-footer", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "section-shell footer-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "footer-brand", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(Link, { href: "/", className: "brand-link brand-link-footer", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("img", { src: "/logo.png", alt: "", className: "brand-mark" }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { className: "brand-wordmark", children: [
+            "MyCure",
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: "Hope" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { children: "A nonprofit medical information platform helping patients, families, and caregivers search accredited treatment data with clarity." }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "footer-disclaimer", children: "Medical disclaimer: MyCureHope is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h2", { className: "footer-heading", children: "Explore" }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("ul", { className: "footer-list", children: navLinks2.map((link) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Link, { href: link.href, children: link.label }) }, link.href)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h2", { className: "footer-heading", children: "Contact" }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("ul", { className: "footer-list", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("a", { href: "mailto:contact@mycurehope.org", children: "contact@mycurehope.org" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("a", { href: "mailto:info@mycurehope.org", children: "info@mycurehope.org" }) })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "footer-bottom section-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { children: [
+        "\xA9 ",
+        (/* @__PURE__ */ new Date()).getFullYear(),
+        " MyCureHope. All rights reserved."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: "FDA, NIH, Health.gov, and NLM source aggregation." })
+    ] })
+  ] });
+}
+
+// client/src/components/MedicalMotion.tsx
+var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
+function MedicalMotion() {
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "medical-motion", "aria-hidden": "true", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "motion-grid" }),
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "motion-orbit orbit-one", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "motion-orbit orbit-two", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "motion-pulse pulse-one" }),
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "motion-pulse pulse-two" }),
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("svg", { className: "motion-wave", viewBox: "0 0 900 180", preserveAspectRatio: "none", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("path", { d: "M0 95 H120 L150 95 L170 58 L200 128 L225 95 H380 L410 95 L432 72 L456 118 L482 95 H660 L690 95 L720 46 L760 142 L795 95 H900" }) })
+  ] });
 }
 
 // client/src/pages/Home.tsx
+var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
 var stats = [
-  { label: "searches completed", value: "160K+" },
-  { label: "users reached", value: "30K+" },
-  { label: "drugs and conditions", value: "100K+" },
-  { label: "countries", value: "78" }
+  { label: "searches completed", value: 16e4, suffix: "+" },
+  { label: "users reached", value: 3e4, suffix: "+" },
+  { label: "drugs and conditions", value: 1e5, suffix: "+" },
+  { label: "countries", value: 78, suffix: "" }
 ];
 var sources = ["FDA OpenFDA", "NIH MedlinePlus", "Health.gov", "NLM RxNav"];
+function AnimatedStat({ value, suffix = "" }) {
+  const [count2, setCount] = (0, import_react9.useState)(0);
+  (0, import_react9.useEffect)(() => {
+    const duration = 1800;
+    const start = performance.now();
+    let frame = 0;
+    const animate = (time) => {
+      const progress = Math.min((time - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(value * eased));
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  const formatted = value >= 1e3 ? count2.toLocaleString() : count2.toString();
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
+    formatted,
+    suffix
+  ] });
+}
 function Home() {
-  return /* @__PURE__ */ React.createElement("div", { className: "page" }, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", { id: "main-content" }, /* @__PURE__ */ React.createElement("section", { className: "hero-band" }, /* @__PURE__ */ React.createElement("div", { className: "hero-inner home-hero-grid" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "Medical search, made human"), /* @__PURE__ */ React.createElement("h1", { className: "hero-title" }, "A clearer path through treatment information."), /* @__PURE__ */ React.createElement("p", { className: "hero-copy" }, "MyCureHope helps patients and families search accredited medical data from FDA, NIH, Health.gov, and NLM sources without the clutter, panic, or jargon that usually gets in the way."), /* @__PURE__ */ React.createElement("div", { className: "hero-actions" }, /* @__PURE__ */ React.createElement(Link, { href: "/search", className: "primary-action" }, /* @__PURE__ */ React.createElement(Search, { size: 18, "aria-hidden": "true" }), "Search the database"), /* @__PURE__ */ React.createElement(Link, { href: "/about", className: "secondary-action" }, "Meet the team", /* @__PURE__ */ React.createElement(ArrowRight, { size: 18, "aria-hidden": "true" })))), /* @__PURE__ */ React.createElement("div", { className: "hero-search-panel", "aria-label": "Database feature preview" }, /* @__PURE__ */ React.createElement("div", { className: "panel-topline" }, /* @__PURE__ */ React.createElement("span", null, "Live source search"), /* @__PURE__ */ React.createElement(ShieldCheck, { size: 18, "aria-hidden": "true" })), /* @__PURE__ */ React.createElement("div", { className: "mock-search" }, /* @__PURE__ */ React.createElement(Search, { size: 18, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("span", null, "aspirin side effects")), /* @__PURE__ */ React.createElement("div", { className: "mock-result" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "FDA label result"), /* @__PURE__ */ React.createElement("p", null, "Warnings, dosage, interactions, and official source links.")), /* @__PURE__ */ React.createElement("span", null, "Drug")), /* @__PURE__ */ React.createElement("div", { className: "mock-result" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "NIH topic result"), /* @__PURE__ */ React.createElement("p", null, "Plain-language health context from MedlinePlus.")), /* @__PURE__ */ React.createElement("span", null, "Condition")), /* @__PURE__ */ React.createElement("div", { className: "source-row" }, sources.map((source) => /* @__PURE__ */ React.createElement("span", { key: source }, source)))))), /* @__PURE__ */ React.createElement("section", { className: "stats-band", "aria-label": "MyCureHope impact statistics" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell stats-grid" }, stats.map((stat) => /* @__PURE__ */ React.createElement("div", { key: stat.label, className: "stat-item" }, /* @__PURE__ */ React.createElement("strong", null, stat.value), /* @__PURE__ */ React.createElement("span", null, stat.label))))), /* @__PURE__ */ React.createElement("section", { className: "section-pad" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell split-section" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "What it does"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "One search across trusted medical sources."), /* @__PURE__ */ React.createElement("p", { className: "section-lede" }, "The treatment database aggregates drug labels, condition pages, wellness topics, procedures, supplements, and RxNorm medication entries while preserving links to the official source.")), /* @__PURE__ */ React.createElement("div", { className: "card-grid" }, [
-    {
-      icon: /* @__PURE__ */ React.createElement(Database, { "aria-hidden": "true" }),
-      title: "Database-first",
-      text: "Search drugs, supplements, symptoms, conditions, and procedures from the existing live API layer."
-    },
-    {
-      icon: /* @__PURE__ */ React.createElement(ShieldCheck, { "aria-hidden": "true" }),
-      title: "Source-linked",
-      text: "Results keep the FDA, NIH, Health.gov, or NLM source label and official URL visible."
-    },
-    {
-      icon: /* @__PURE__ */ React.createElement(Sparkles, { "aria-hidden": "true" }),
-      title: "Readable",
-      text: "Dense medical text is surfaced in clean sections so people can scan before they dive deeper."
-    }
-  ].map((item) => /* @__PURE__ */ React.createElement("article", { className: "surface-card feature-card", key: item.title }, /* @__PURE__ */ React.createElement("div", { className: "feature-icon" }, item.icon), /* @__PURE__ */ React.createElement("h3", null, item.title), /* @__PURE__ */ React.createElement("p", null, item.text)))))), /* @__PURE__ */ React.createElement("section", { className: "section-pad story-band" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell split-section" }, /* @__PURE__ */ React.createElement("div", { className: "timeline-card surface-card" }, [
-    ["2023", "Development begins with medical consultation and database research."],
-    ["2024", "Public platform launches with accredited source aggregation."],
-    ["2025", "Reaches 30,000+ users across 78 countries and is featured in The Wigwam."],
-    ["2026", "Full-stack search integration brings live database functionality to the site."]
-  ].map(([year, text]) => /* @__PURE__ */ React.createElement("div", { className: "timeline-row", key: year }, /* @__PURE__ */ React.createElement("strong", null, year), /* @__PURE__ */ React.createElement("p", null, text)))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "The mission"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Built by students, guided by medical professionals."), /* @__PURE__ */ React.createElement("p", { className: "section-lede" }, "MyCureHope was created to make medical information easier to reach for people who do not have time to navigate disconnected sources. The platform was developed with input from FDA professionals and hospital specialists, including Dr. Steven Cunningham, MD at St. Agnes Hospital in Baltimore."), /* @__PURE__ */ React.createElement("div", { className: "mission-pills" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement(Users, { size: 16, "aria-hidden": "true" }), " Patient-centered"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement(Earth, { size: 16, "aria-hidden": "true" }), " Globally accessible"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement(ShieldCheck, { size: 16, "aria-hidden": "true" }), " Evidence-led"))))), /* @__PURE__ */ React.createElement("section", { className: "cta-band" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell cta-inner" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "Start here"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Search treatments, conditions, and source data.")), /* @__PURE__ */ React.createElement(Link, { href: "/search", className: "primary-action" }, "Open search", /* @__PURE__ */ React.createElement(ArrowRight, { size: 18, "aria-hidden": "true" }))))), /* @__PURE__ */ React.createElement(Footer, null), /* @__PURE__ */ React.createElement("style", null, `
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Navbar, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("main", { id: "main-content", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("section", { className: "hero-band", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(MedicalMotion, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "hero-inner home-hero-grid", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "eyebrow", children: "Medical search, made human" }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h1", { className: "hero-title", children: "A clearer path through treatment information." }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "hero-copy", children: "MyCureHope helps patients and families search accredited medical data from FDA, NIH, Health.gov, and NLM sources without the clutter, panic, or jargon that usually gets in the way." }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "hero-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(Link, { href: "/search", className: "primary-action", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Search, { size: 18, "aria-hidden": "true" }),
+                "Search the database"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(Link, { href: "/about", className: "secondary-action", children: [
+                "Meet the team",
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowRight, { size: 18, "aria-hidden": "true" })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "hero-search-panel", "aria-label": "Database feature preview", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "panel-topline", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: "Live source search" }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ShieldCheck, { size: 18, "aria-hidden": "true" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mock-search", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Search, { size: 18, "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: "aspirin side effects" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mock-result", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("strong", { children: "FDA label result" }),
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: "Warnings, dosage, interactions, and official source links." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: "Drug" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mock-result", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("strong", { children: "NIH topic result" }),
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: "Plain-language health context from MedlinePlus." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: "Condition" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "source-row", children: sources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: source }, source)) })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("section", { className: "stats-band", "aria-label": "MyCureHope impact statistics", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "section-shell stats-grid", children: stats.map((stat) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "stat-item", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("strong", { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(AnimatedStat, { value: stat.value, suffix: stat.suffix }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: stat.label })
+      ] }, stat.label)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("section", { className: "section-pad", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "section-shell split-section", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "section-kicker", children: "What it does" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h2", { className: "section-title", children: "One search across trusted medical sources." }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "section-lede", children: "The treatment database aggregates drug labels, condition pages, wellness topics, procedures, supplements, and RxNorm medication entries while preserving links to the official source." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "card-grid", children: [
+          {
+            icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Database, { "aria-hidden": "true" }),
+            title: "Database-first",
+            text: "Search drugs, supplements, symptoms, conditions, and procedures from the existing live API layer."
+          },
+          {
+            icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ShieldCheck, { "aria-hidden": "true" }),
+            title: "Source-linked",
+            text: "Results keep the FDA, NIH, Health.gov, or NLM source label and official URL visible."
+          },
+          {
+            icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Sparkles, { "aria-hidden": "true" }),
+            title: "Readable",
+            text: "Dense medical text is surfaced in clean sections so people can scan before they dive deeper."
+          }
+        ].map((item) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("article", { className: "surface-card feature-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "feature-icon", children: item.icon }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h3", { children: item.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: item.text })
+        ] }, item.title)) })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("section", { className: "section-pad story-band", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "section-shell split-section", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "timeline-card surface-card", children: [
+          ["2023", "Development begins with medical consultation and database research."],
+          ["2024", "Public platform launches with accredited source aggregation."],
+          ["2025", "Reaches 30,000+ users across 78 countries and is featured in The Wigwam."],
+          ["2026", "Full-stack search integration brings live database functionality to the site."]
+        ].map(([year, text]) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "timeline-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("strong", { children: year }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: text })
+        ] }, year)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "section-kicker", children: "The mission" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h2", { className: "section-title", children: "Built by students, guided by medical professionals." }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "section-lede", children: "MyCureHope was created to make medical information easier to reach for people who do not have time to navigate disconnected sources. The platform was developed with input from FDA professionals and hospital specialists, including Dr. Steven Cunningham, MD at St. Agnes Hospital in Baltimore." }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mission-pills", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Users, { size: 16, "aria-hidden": "true" }),
+              " Patient-centered"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Earth, { size: 16, "aria-hidden": "true" }),
+              " Globally accessible"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ShieldCheck, { size: 16, "aria-hidden": "true" }),
+              " Evidence-led"
+            ] })
+          ] })
+        ] })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("section", { className: "cta-band", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "section-shell cta-inner", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "section-kicker", children: "Start here" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h2", { className: "section-title", children: "Search treatments, conditions, and source data." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(Link, { href: "/search", className: "primary-action", children: [
+          "Open search",
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowRight, { size: 18, "aria-hidden": "true" })
+        ] })
+      ] }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Footer, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("style", { children: `
         .home-hero-grid {
           display: grid;
           grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.8fr);
@@ -30355,6 +30571,7 @@ function Home() {
           display: block;
           color: #102c2f;
           font-size: clamp(1.8rem, 4vw, 3rem);
+          font-variant-numeric: tabular-nums;
           line-height: 1;
         }
 
@@ -30476,10 +30693,12 @@ function Home() {
             flex-direction: column;
           }
         }
-      `));
+      ` })
+  ] });
 }
 
 // client/src/pages/About.tsx
+var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
 var people = [
   {
     initials: "BC",
@@ -30526,12 +30745,77 @@ var values = [
   ["Humility", "Clear disclaimers and source links keep the platform educational, not a replacement for care."]
 ];
 function About() {
-  return /* @__PURE__ */ React.createElement("div", { className: "page" }, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", { id: "main-content" }, /* @__PURE__ */ React.createElement("section", { className: "hero-band" }, /* @__PURE__ */ React.createElement("div", { className: "hero-inner" }, /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "About MyCureHope"), /* @__PURE__ */ React.createElement("h1", { className: "hero-title" }, "A nonprofit built to make trusted care information easier to reach."), /* @__PURE__ */ React.createElement("p", { className: "hero-copy" }, "MyCureHope brings accredited medical sources into one calm, searchable experience for people navigating drugs, conditions, symptoms, procedures, and supplements."))), /* @__PURE__ */ React.createElement("section", { className: "section-pad" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell about-intro" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "The people"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Small team, serious source standards.")), /* @__PURE__ */ React.createElement("p", { className: "section-lede" }, "The platform began as a student-led response to fragmented medical information. Its database and interface were developed with guidance from medical professionals so patients can start from reputable sources instead of scattered search results."))), /* @__PURE__ */ React.createElement("section", { className: "people-section" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell people-grid" }, people.map((person) => /* @__PURE__ */ React.createElement("article", { className: "person-card surface-card", key: person.name }, /* @__PURE__ */ React.createElement("div", { className: `person-initials ${person.group === "Advisor" ? "advisor" : ""}` }, person.initials), /* @__PURE__ */ React.createElement("div", { className: "person-meta" }, /* @__PURE__ */ React.createElement("span", null, person.group), /* @__PURE__ */ React.createElement("h3", null, person.name), /* @__PURE__ */ React.createElement("p", { className: "person-role" }, person.role)), /* @__PURE__ */ React.createElement("p", null, person.bio), person.email && /* @__PURE__ */ React.createElement("a", { href: `mailto:${person.email}`, className: "person-email" }, /* @__PURE__ */ React.createElement(Mail, { size: 15, "aria-hidden": "true" }), person.email))))), /* @__PURE__ */ React.createElement("section", { className: "section-pad" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell split-section" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "What we stand for"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Health information should be clear without becoming casual."), /* @__PURE__ */ React.createElement("p", { className: "section-lede" }, "The site is intentionally simple: search, compare, open the official source, and talk with a qualified clinician before making medical decisions.")), /* @__PURE__ */ React.createElement("div", { className: "value-list" }, values.map(([title, text]) => /* @__PURE__ */ React.createElement("div", { className: "value-row", key: title }, /* @__PURE__ */ React.createElement(ShieldCheck, { size: 20, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", null, title), /* @__PURE__ */ React.createElement("p", null, text))))))), /* @__PURE__ */ React.createElement("section", { className: "source-section" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell" }, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "Trusted data sources"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Official sources stay visible."), /* @__PURE__ */ React.createElement("div", { className: "source-grid" }, [
-    ["FDA", "Food and Drug Administration", "https://www.fda.gov"],
-    ["NIH MedlinePlus", "National Institutes of Health", "https://medlineplus.gov"],
-    ["Health.gov", "U.S. Department of Health & Human Services", "https://health.gov"],
-    ["NLM RxNav", "National Library of Medicine", "https://rxnav.nlm.nih.gov"]
-  ].map(([name, desc, url]) => /* @__PURE__ */ React.createElement("a", { href: url, target: "_blank", rel: "noopener noreferrer", className: "source-card", key: name }, /* @__PURE__ */ React.createElement("strong", null, name), /* @__PURE__ */ React.createElement("span", null, desc)))))), /* @__PURE__ */ React.createElement("section", { className: "cta-band" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell cta-inner" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "Use the database"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Start with a search, then check the source.")), /* @__PURE__ */ React.createElement(Link, { href: "/search", className: "primary-action" }, "Search now", /* @__PURE__ */ React.createElement(ArrowRight, { size: 18, "aria-hidden": "true" }))))), /* @__PURE__ */ React.createElement(Footer, null), /* @__PURE__ */ React.createElement("style", null, `
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Navbar, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("main", { id: "main-content", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "hero-band", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MedicalMotion, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "hero-inner", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "eyebrow", children: "About MyCureHope" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { className: "hero-title", children: "A nonprofit built to make trusted care information easier to reach." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "hero-copy", children: "MyCureHope brings accredited medical sources into one calm, searchable experience for people navigating drugs, conditions, symptoms, procedures, and supplements." })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "section-pad", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "section-shell about-intro", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "section-kicker", children: "The people" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "section-title", children: "Small team, serious source standards." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "section-lede", children: "The platform began as a student-led response to fragmented medical information. Its database and interface were developed with guidance from medical professionals so patients can start from reputable sources instead of scattered search results." })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "people-section", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "section-shell people-grid", children: people.map((person) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: "person-card surface-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: `person-initials ${person.group === "Advisor" ? "advisor" : ""}`, children: person.initials }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "person-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: person.group }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: person.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "person-role", children: person.role })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: person.bio }),
+        person.email && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { href: `mailto:${person.email}`, className: "person-email", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Mail, { size: 15, "aria-hidden": "true" }),
+          person.email
+        ] })
+      ] }, person.name)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "section-pad", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "section-shell split-section", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "section-kicker", children: "What we stand for" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "section-title", children: "Health information should be clear without becoming casual." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "section-lede", children: "The site is intentionally simple: search, compare, open the official source, and talk with a qualified clinician before making medical decisions." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "value-list", children: values.map(([title, text]) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "value-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ShieldCheck, { size: 20, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: title }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: text })
+          ] })
+        ] }, title)) })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "source-section", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "section-shell", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "section-kicker", children: "Trusted data sources" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "section-title", children: "Official sources stay visible." }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "source-grid", children: [
+          ["FDA", "Food and Drug Administration", "https://www.fda.gov"],
+          ["NIH MedlinePlus", "National Institutes of Health", "https://medlineplus.gov"],
+          ["Health.gov", "U.S. Department of Health & Human Services", "https://health.gov"],
+          ["NLM RxNav", "National Library of Medicine", "https://rxnav.nlm.nih.gov"]
+        ].map(([name, desc, url]) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { href: url, target: "_blank", rel: "noopener noreferrer", className: "source-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("strong", { children: name }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: desc })
+        ] }, name)) })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "cta-band", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "section-shell cta-inner", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "section-kicker", children: "Use the database" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "section-title", children: "Start with a search, then check the source." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Link, { href: "/search", className: "primary-action", children: [
+          "Search now",
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ArrowRight, { size: 18, "aria-hidden": "true" })
+        ] })
+      ] }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Footer, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("style", { children: `
         .about-intro {
           display: grid;
           grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
@@ -30600,10 +30884,18 @@ function About() {
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
+          max-width: 100%;
           color: #195754;
-          font-size: 0.9rem;
+          font-size: clamp(0.72rem, 1.8vw, 0.9rem);
           font-weight: 800;
+          line-height: 1.35;
           text-decoration: none;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+
+        .person-email svg {
+          flex: 0 0 auto;
         }
 
         .value-list {
@@ -30690,11 +30982,13 @@ function About() {
             flex-direction: column;
           }
         }
-      `));
+      ` })
+  ] });
 }
 
 // client/src/pages/FAQ.tsx
-var import_react9 = __toESM(require_react(), 1);
+var import_react10 = __toESM(require_react(), 1);
+var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
 var faqs = [
   {
     question: "What is MyCureHope?",
@@ -30738,22 +31032,46 @@ var faqs = [
   }
 ];
 function FAQItem({ question, answer }) {
-  const [isOpen, setIsOpen] = (0, import_react9.useState)(false);
+  const [isOpen, setIsOpen] = (0, import_react10.useState)(false);
   const id = question.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  return /* @__PURE__ */ React.createElement("div", { className: "faq-item surface-card" }, /* @__PURE__ */ React.createElement(
-    "button",
-    {
-      type: "button",
-      onClick: () => setIsOpen((open) => !open),
-      "aria-expanded": isOpen,
-      "aria-controls": `${id}-answer`
-    },
-    /* @__PURE__ */ React.createElement("span", null, question),
-    /* @__PURE__ */ React.createElement(ChevronDown, { className: isOpen ? "open" : "", size: 22, "aria-hidden": "true" })
-  ), isOpen && /* @__PURE__ */ React.createElement("div", { id: `${id}-answer`, className: "faq-answer" }, /* @__PURE__ */ React.createElement("p", null, answer)));
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "faq-item surface-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
+      "button",
+      {
+        type: "button",
+        onClick: () => setIsOpen((open) => !open),
+        "aria-expanded": isOpen,
+        "aria-controls": `${id}-answer`,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: question }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ChevronDown, { className: isOpen ? "open" : "", size: 22, "aria-hidden": "true" })
+        ]
+      }
+    ),
+    isOpen && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { id: `${id}-answer`, className: "faq-answer", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { children: answer }) })
+  ] });
 }
 function FAQ() {
-  return /* @__PURE__ */ React.createElement("div", { className: "page" }, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", { id: "main-content" }, /* @__PURE__ */ React.createElement("section", { className: "hero-band" }, /* @__PURE__ */ React.createElement("div", { className: "hero-inner" }, /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "FAQ"), /* @__PURE__ */ React.createElement("h1", { className: "hero-title" }, "Clear answers before you search."), /* @__PURE__ */ React.createElement("p", { className: "hero-copy" }, "What MyCureHope is, where its data comes from, and how to use it responsibly."))), /* @__PURE__ */ React.createElement("section", { className: "faq-section" }, /* @__PURE__ */ React.createElement("div", { className: "faq-shell" }, faqs.map((faq) => /* @__PURE__ */ React.createElement(FAQItem, { key: faq.question, ...faq })))), /* @__PURE__ */ React.createElement("section", { className: "contact-strip" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell" }, /* @__PURE__ */ React.createElement(Mail, { size: 24, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("h2", null, "Still have a question?"), /* @__PURE__ */ React.createElement("a", { href: "mailto:info@mycurehope.org" }, "info@mycurehope.org")))), /* @__PURE__ */ React.createElement(Footer, null), /* @__PURE__ */ React.createElement("style", null, `
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Navbar, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("main", { id: "main-content", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("section", { className: "hero-band", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(MedicalMotion, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "hero-inner", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "eyebrow", children: "FAQ" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h1", { className: "hero-title", children: "Clear answers before you search." }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "hero-copy", children: "What MyCureHope is, where its data comes from, and how to use it responsibly." })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("section", { className: "faq-section", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "faq-shell", children: faqs.map((faq) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(FAQItem, { ...faq }, faq.question)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("section", { className: "contact-strip", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "section-shell", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Mail, { size: 24, "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h2", { children: "Still have a question?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { href: "mailto:info@mycurehope.org", children: "info@mycurehope.org" })
+      ] }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Footer, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("style", { children: `
         .faq-section {
           padding: 4rem 0 5rem;
         }
@@ -30826,36 +31144,38 @@ function FAQ() {
           color: #195754;
           font-weight: 900;
         }
-      `));
+      ` })
+  ] });
 }
 
 // client/src/pages/GetInvolved.tsx
-var import_react10 = __toESM(require_react(), 1);
+var import_react11 = __toESM(require_react(), 1);
+var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 var paths = [
   {
-    icon: /* @__PURE__ */ React.createElement(Stethoscope, { size: 28, "aria-hidden": "true" }),
+    icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Stethoscope, { size: 28, "aria-hidden": "true" }),
     title: "Advise medically",
     text: "Physicians, pharmacists, researchers, and clinical specialists can help review content standards and source coverage."
   },
   {
-    icon: /* @__PURE__ */ React.createElement(HeartHandshake, { size: 28, "aria-hidden": "true" }),
+    icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(HeartHandshake, { size: 28, "aria-hidden": "true" }),
     title: "Support the mission",
     text: "Help keep MyCureHope free, maintain the database experience, and expand source coverage for more patients."
   },
   {
-    icon: /* @__PURE__ */ React.createElement(Megaphone, { size: 28, "aria-hidden": "true" }),
+    icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Megaphone, { size: 28, "aria-hidden": "true" }),
     title: "Share feedback",
     text: "Patients, caregivers, and partners can flag confusing information, missing topics, or opportunities to improve access."
   }
 ];
 function GetInvolved() {
-  const [formData, setFormData] = (0, import_react10.useState)({
+  const [formData, setFormData] = (0, import_react11.useState)({
     name: "",
     email: "",
     interest: "",
     message: ""
   });
-  const [submitted, setSubmitted] = (0, import_react10.useState)(false);
+  const [submitted, setSubmitted] = (0, import_react11.useState)(false);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -30868,18 +31188,77 @@ function GetInvolved() {
       setSubmitted(false);
     }, 3e3);
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "page" }, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", { id: "main-content" }, /* @__PURE__ */ React.createElement("section", { className: "hero-band" }, /* @__PURE__ */ React.createElement("div", { className: "hero-inner" }, /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "Get involved"), /* @__PURE__ */ React.createElement("h1", { className: "hero-title" }, "Help make medical information easier to reach."), /* @__PURE__ */ React.createElement("p", { className: "hero-copy" }, "MyCureHope grows through medical advisors, patient feedback, thoughtful partnerships, and supporters who believe clear health information should be available to everyone."))), /* @__PURE__ */ React.createElement("section", { className: "section-pad" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell" }, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "Ways to contribute"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Choose the path that fits your expertise."), /* @__PURE__ */ React.createElement("div", { className: "involvement-grid" }, paths.map((path) => /* @__PURE__ */ React.createElement("article", { className: "surface-card involvement-card", key: path.title }, /* @__PURE__ */ React.createElement("div", { className: "involvement-icon" }, path.icon), /* @__PURE__ */ React.createElement("h3", null, path.title), /* @__PURE__ */ React.createElement("p", null, path.text)))))), /* @__PURE__ */ React.createElement("section", { className: "contact-section" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell contact-layout" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "section-kicker" }, "Contact"), /* @__PURE__ */ React.createElement("h2", { className: "section-title" }, "Tell us how you would like to help."), /* @__PURE__ */ React.createElement("p", { className: "section-lede" }, "Reach out as a medical professional, researcher, partner, patient, caregiver, or supporter. The form shows a confirmation in this demo; you can also email the team directly."), /* @__PURE__ */ React.createElement("a", { href: "mailto:contact@mycurehope.org", className: "contact-direct" }, /* @__PURE__ */ React.createElement(Mail, { size: 18, "aria-hidden": "true" }), "contact@mycurehope.org")), /* @__PURE__ */ React.createElement("form", { className: "contact-form surface-card", onSubmit: handleSubmit }, /* @__PURE__ */ React.createElement("div", { className: "form-field" }, /* @__PURE__ */ React.createElement("label", { htmlFor: "name" }, "Name"), /* @__PURE__ */ React.createElement("input", { id: "name", name: "name", value: formData.name, onChange: handleChange, required: true, placeholder: "Your name" })), /* @__PURE__ */ React.createElement("div", { className: "form-field" }, /* @__PURE__ */ React.createElement("label", { htmlFor: "email" }, "Email"), /* @__PURE__ */ React.createElement("input", { id: "email", name: "email", type: "email", value: formData.email, onChange: handleChange, required: true, placeholder: "you@example.com" })), /* @__PURE__ */ React.createElement("div", { className: "form-field" }, /* @__PURE__ */ React.createElement("label", { htmlFor: "interest" }, "Interest"), /* @__PURE__ */ React.createElement("select", { id: "interest", name: "interest", value: formData.interest, onChange: handleChange, required: true }, /* @__PURE__ */ React.createElement("option", { value: "" }, "Select an option"), /* @__PURE__ */ React.createElement("option", { value: "advising" }, "Joining as a medical advisor"), /* @__PURE__ */ React.createElement("option", { value: "support" }, "Supporting the mission"), /* @__PURE__ */ React.createElement("option", { value: "partnership" }, "Partnership opportunities"), /* @__PURE__ */ React.createElement("option", { value: "feedback" }, "Providing feedback"), /* @__PURE__ */ React.createElement("option", { value: "other" }, "Other"))), /* @__PURE__ */ React.createElement("div", { className: "form-field" }, /* @__PURE__ */ React.createElement("label", { htmlFor: "message" }, "Message"), /* @__PURE__ */ React.createElement(
-    "textarea",
-    {
-      id: "message",
-      name: "message",
-      value: formData.message,
-      onChange: handleChange,
-      required: true,
-      rows: 6,
-      placeholder: "Share a few details..."
-    }
-  )), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "primary-action form-submit" }, submitted ? "Message received" : "Send message"))))), /* @__PURE__ */ React.createElement(Footer, null), /* @__PURE__ */ React.createElement("style", null, `
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Navbar, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("main", { id: "main-content", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("section", { className: "hero-band", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(MedicalMotion, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "hero-inner", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "eyebrow", children: "Get involved" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h1", { className: "hero-title", children: "Help make medical information easier to reach." }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "hero-copy", children: "MyCureHope grows through medical advisors, patient feedback, thoughtful partnerships, and supporters who believe clear health information should be available to everyone." })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("section", { className: "section-pad", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "section-shell", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "section-kicker", children: "Ways to contribute" }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { className: "section-title", children: "Choose the path that fits your expertise." }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "involvement-grid", children: paths.map((path) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("article", { className: "surface-card involvement-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "involvement-icon", children: path.icon }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h3", { children: path.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { children: path.text })
+        ] }, path.title)) })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("section", { className: "contact-section", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "section-shell contact-layout", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "section-kicker", children: "Contact" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { className: "section-title", children: "Tell us how you would like to help." }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "section-lede", children: "Reach out as a medical professional, researcher, partner, patient, caregiver, or supporter. The form shows a confirmation in this demo; you can also email the team directly." }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { href: "mailto:contact@mycurehope.org", className: "contact-direct", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Mail, { size: 18, "aria-hidden": "true" }),
+            "contact@mycurehope.org"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("form", { className: "contact-form surface-card", onSubmit: handleSubmit, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("label", { htmlFor: "name", children: "Name" }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("input", { id: "name", name: "name", value: formData.name, onChange: handleChange, required: true, placeholder: "Your name" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("label", { htmlFor: "email", children: "Email" }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("input", { id: "email", name: "email", type: "email", value: formData.email, onChange: handleChange, required: true, placeholder: "you@example.com" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("label", { htmlFor: "interest", children: "Interest" }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("select", { id: "interest", name: "interest", value: formData.interest, onChange: handleChange, required: true, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "", children: "Select an option" }),
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "advising", children: "Joining as a medical advisor" }),
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "support", children: "Supporting the mission" }),
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "partnership", children: "Partnership opportunities" }),
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "feedback", children: "Providing feedback" }),
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "other", children: "Other" })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("label", { htmlFor: "message", children: "Message" }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+              "textarea",
+              {
+                id: "message",
+                name: "message",
+                value: formData.message,
+                onChange: handleChange,
+                required: true,
+                rows: 6,
+                placeholder: "Share a few details..."
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "submit", className: "primary-action form-submit", children: submitted ? "Message received" : "Send message" })
+        ] })
+      ] }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Footer, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("style", { children: `
         .involvement-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -30985,11 +31364,12 @@ function GetInvolved() {
             grid-template-columns: 1fr;
           }
         }
-      `));
+      ` })
+  ] });
 }
 
 // client/src/pages/SearchPage.tsx
-var import_react11 = __toESM(require_react(), 1);
+var import_react12 = __toESM(require_react(), 1);
 
 // client/src/lib/mockData.ts
 function clean(str) {
@@ -31002,6 +31382,14 @@ function truncate(str, n) {
 }
 function safeFetch(url) {
   return fetch(url, { signal: AbortSignal.timeout(8e3) });
+}
+function classifyTitle(title, summary) {
+  const t2 = title.toLowerCase();
+  const s = summary.toLowerCase();
+  if (t2.includes("vitamin") || t2.includes("supplement") || t2.includes("mineral") || t2.includes("omega") || t2.includes("probiotic") || t2.includes("herbal")) return "supplement";
+  if (t2.includes("surgery") || t2.includes("procedure") || t2.includes("therapy") || t2.includes("transplant") || t2.includes("scan") || t2.includes("test") || t2.includes("screening") || t2.includes("biopsy") || t2.includes("endoscopy") || t2.includes("mri") || t2.includes("x-ray") || t2.includes("ultrasound") || t2.includes("vaccine") || t2.includes("checkup") || t2.includes("injection") || t2.includes("immunization")) return "procedure";
+  if (t2.includes("pain") || t2.includes("fever") || t2.includes("nausea") || t2.includes("fatigue") || t2.includes("cough") || t2.includes("rash") || t2.includes("headache") || t2.includes("dizziness") || t2.includes("swelling") || t2.includes("bleeding") || t2.includes("itch") || t2.includes("vomit") || t2.includes("shortness") || t2.includes("chest") || s.includes("symptom")) return "symptom";
+  return "condition";
 }
 async function searchFDADrugs(query) {
   try {
@@ -31066,38 +31454,38 @@ async function searchFDADrugs(query) {
 }
 async function searchNIHMedlinePlus(query) {
   try {
-    const url = `https://connect.medlineplus.gov/application?mainSearchCriteria.v.cs=2.16.840.1.113883.6.90&mainSearchCriteria.v.dn=${encodeURIComponent(query)}&knowledgeResponseType=application/json&informationRecipient.languageCode.c=en`;
+    const url = `https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=${encodeURIComponent(query)}&retmax=6`;
     const res = await safeFetch(url);
     if (!res.ok) return [];
-    const data = await res.json();
-    const entries = data.feed?.entry ?? [];
-    return entries.slice(0, 6).map((e) => {
-      const title = e.title?.[0]?.["_value"] ?? query;
-      const summary = e.summary?.[0]?.["_value"] ?? "";
-      const t2 = title.toLowerCase();
-      const s = summary.toLowerCase();
-      let type = "condition";
-      if (t2.includes("surgery") || t2.includes("procedure") || t2.includes("therapy") || t2.includes("transplant") || t2.includes("scan") || t2.includes("test") || t2.includes("screening") || t2.includes("biopsy") || t2.includes("endoscopy") || t2.includes("mri") || t2.includes("x-ray") || t2.includes("ultrasound") || t2.includes("vaccine")) type = "procedure";
-      else if (t2.includes("pain") || t2.includes("fever") || t2.includes("nausea") || t2.includes("fatigue") || t2.includes("cough") || t2.includes("rash") || t2.includes("headache") || t2.includes("dizziness") || t2.includes("swelling") || t2.includes("bleeding") || t2.includes("itch") || t2.includes("vomit") || t2.includes("shortness") || t2.includes("chest") || s.includes("symptom")) type = "symptom";
-      else if (t2.includes("vitamin") || t2.includes("supplement") || t2.includes("mineral") || t2.includes("omega") || t2.includes("probiotic") || t2.includes("melatonin") || t2.includes("herbal")) type = "supplement";
+    const text = await res.text();
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(text, "application/xml");
+    const docs = Array.from(xml.querySelectorAll("document"));
+    return docs.slice(0, 6).map((doc) => {
+      const get = (name) => doc.querySelector(`content[name="${name}"]`)?.textContent ?? "";
+      const title = clean(get("title")) || query;
+      const fullSummary = clean(get("FullSummary"));
+      const snippet = clean(get("snippet"));
+      const summary = fullSummary || snippet;
+      const sourceUrl = doc.getAttribute("url") ?? "https://medlineplus.gov";
       return {
         id: `nih-${Math.random().toString(36).slice(2, 8)}`,
-        type,
+        type: classifyTitle(title, summary),
         name: title,
         genericName: "",
         manufacturer: "",
         summary: truncate(summary, 220),
-        purpose: clean(summary),
-        warnings: "",
+        purpose: summary,
+        warnings: clean(get("also_called")),
         dosage: "",
         sideEffects: "",
         interactions: "",
         contraindications: "",
-        description: clean(e["content"]?.[0]?.["_value"] ?? summary),
+        description: fullSummary || snippet,
         howItWorks: "",
         storage: "",
         source: "NIH MedlinePlus",
-        sourceUrl: e.link?.[0]?.["href"] ?? "https://medlineplus.gov"
+        sourceUrl
       };
     });
   } catch (err) {
@@ -31112,19 +31500,16 @@ async function searchHealthGov(query) {
     if (!res.ok) return [];
     const data = await res.json();
     const resources = data.Result?.Resources?.Resource ?? [];
-    return resources.slice(0, 4).map((r2) => {
+    const normalised = Array.isArray(resources) ? resources : [resources];
+    return normalised.slice(0, 4).map((r2) => {
       const title = r2.Title ?? query;
-      const sections = r2.Sections?.section ?? [];
+      const rawSections = r2.Sections?.section ?? [];
+      const sections = Array.isArray(rawSections) ? rawSections : [rawSections];
       const firstContent = clean(sections[0]?.Content ?? "");
       const allContent = clean(sections.map((s) => s.Content ?? "").join(" "));
-      const t2 = title.toLowerCase();
-      let type = "condition";
-      if (t2.includes("vitamin") || t2.includes("supplement") || t2.includes("mineral") || t2.includes("omega")) type = "supplement";
-      else if (t2.includes("surgery") || t2.includes("screening") || t2.includes("test") || t2.includes("vaccine") || t2.includes("checkup")) type = "procedure";
-      else if (t2.includes("pain") || t2.includes("symptom") || t2.includes("fatigue") || t2.includes("fever")) type = "symptom";
       return {
         id: `healthgov-${Math.random().toString(36).slice(2, 8)}`,
-        type,
+        type: classifyTitle(title, firstContent),
         name: title,
         genericName: "",
         manufacturer: "",
@@ -31250,7 +31635,9 @@ async function searchMockData(query, filter = "all", limit = 20) {
   if (filter === "drug") {
     combined = combined.filter((r2) => r2.type === "drug" || r2.type === "supplement");
   } else if (filter === "condition") {
-    combined = combined.filter((r2) => r2.type === "condition" || r2.type === "symptom" || r2.type === "procedure");
+    combined = combined.filter(
+      (r2) => r2.type === "condition" || r2.type === "symptom" || r2.type === "procedure"
+    );
   }
   return combined.slice(0, limit);
 }
@@ -31266,23 +31653,24 @@ async function getMockDetail(name, type) {
 }
 
 // client/src/pages/SearchPage.tsx
+var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
 var TYPE_CONFIG = {
-  drug: { label: "Drug", className: "type-drug", icon: /* @__PURE__ */ React.createElement(Beaker, { size: 15, "aria-hidden": "true" }) },
-  supplement: { label: "Supplement", className: "type-supplement", icon: /* @__PURE__ */ React.createElement(FlaskConical, { size: 15, "aria-hidden": "true" }) },
-  condition: { label: "Condition", className: "type-condition", icon: /* @__PURE__ */ React.createElement(ClipboardPlus, { size: 15, "aria-hidden": "true" }) },
-  symptom: { label: "Symptom", className: "type-symptom", icon: /* @__PURE__ */ React.createElement(Activity, { size: 15, "aria-hidden": "true" }) },
-  procedure: { label: "Procedure", className: "type-procedure", icon: /* @__PURE__ */ React.createElement(Database, { size: 15, "aria-hidden": "true" }) }
+  drug: { label: "Drug", className: "type-drug", icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Beaker, { size: 15, "aria-hidden": "true" }) },
+  supplement: { label: "Supplement", className: "type-supplement", icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(FlaskConical, { size: 15, "aria-hidden": "true" }) },
+  condition: { label: "Condition", className: "type-condition", icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ClipboardPlus, { size: 15, "aria-hidden": "true" }) },
+  symptom: { label: "Symptom", className: "type-symptom", icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Activity, { size: 15, "aria-hidden": "true" }) },
+  procedure: { label: "Procedure", className: "type-procedure", icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Database, { size: 15, "aria-hidden": "true" }) }
 };
 var suggestions = ["Adderall", "headache", "vitamin D", "ibuprofen", "depression", "MRI scan", "metformin", "nausea"];
 function SearchPage() {
-  const [query, setQuery] = (0, import_react11.useState)("");
-  const [debouncedQuery, setDebouncedQuery] = (0, import_react11.useState)("");
-  const [filter, setFilter] = (0, import_react11.useState)("all");
-  const [results, setResults] = (0, import_react11.useState)([]);
-  const [loading, setLoading] = (0, import_react11.useState)(false);
-  const [searched, setSearched] = (0, import_react11.useState)(false);
-  const debounceRef = (0, import_react11.useRef)(void 0);
-  (0, import_react11.useEffect)(() => {
+  const [query, setQuery] = (0, import_react12.useState)("");
+  const [debouncedQuery, setDebouncedQuery] = (0, import_react12.useState)("");
+  const [filter, setFilter] = (0, import_react12.useState)("all");
+  const [results, setResults] = (0, import_react12.useState)([]);
+  const [loading, setLoading] = (0, import_react12.useState)(false);
+  const [searched, setSearched] = (0, import_react12.useState)(false);
+  const debounceRef = (0, import_react12.useRef)(void 0);
+  (0, import_react12.useEffect)(() => {
     if (debouncedQuery.trim().length < 2) {
       setResults([]);
       setSearched(false);
@@ -31310,43 +31698,110 @@ function SearchPage() {
     setQuery(suggestion);
     setDebouncedQuery(suggestion);
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "page search-page" }, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", { id: "main-content" }, /* @__PURE__ */ React.createElement("section", { className: "search-hero" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell search-shell" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "eyebrow" }, "FDA, NIH, Health.gov, and NLM"), /* @__PURE__ */ React.createElement("h1", { className: "page-title" }, "Search the treatment database."), /* @__PURE__ */ React.createElement("p", { className: "page-copy" }, "Find drugs, supplements, conditions, symptoms, and procedures with official source links kept close to each result.")), /* @__PURE__ */ React.createElement("form", { className: "search-form", role: "search", onSubmit: (event) => event.preventDefault() }, /* @__PURE__ */ React.createElement("label", { htmlFor: "medical-search", className: "search-label" }, "Search medical information"), /* @__PURE__ */ React.createElement("div", { className: "search-input-wrap" }, /* @__PURE__ */ React.createElement(Search, { size: 22, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement(
-    "input",
-    {
-      id: "medical-search",
-      type: "search",
-      placeholder: 'Try "aspirin", "headache", or "MRI scan"',
-      value: query,
-      onChange: handleInput,
-      autoFocus: true
-    }
-  ), loading && /* @__PURE__ */ React.createElement(LoaderCircle, { className: "loading-icon", size: 22, "aria-label": "Loading results" })), /* @__PURE__ */ React.createElement("div", { className: "filter-group", "aria-label": "Filter search results" }, ["all", "drug", "condition"].map((filterOption) => /* @__PURE__ */ React.createElement(
-    "button",
-    {
-      key: filterOption,
-      type: "button",
-      className: filter === filterOption ? "active" : "",
-      onClick: () => setFilter(filterOption),
-      "aria-pressed": filter === filterOption
-    },
-    filterOption === "all" ? "All" : filterOption === "drug" ? "Drugs & supplements" : "Conditions & procedures"
-  )))))), /* @__PURE__ */ React.createElement("section", { className: "results-section", "aria-live": "polite" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell" }, !searched && !loading && /* @__PURE__ */ React.createElement("div", { className: "empty-state surface-card" }, /* @__PURE__ */ React.createElement(Database, { size: 34, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("h2", null, "Start with a term, brand name, symptom, or procedure."), /* @__PURE__ */ React.createElement("p", null, "Live results are pulled from FDA OpenFDA, NIH MedlinePlus, Health.gov, and NLM RxNav."), /* @__PURE__ */ React.createElement("div", { className: "suggestion-list", "aria-label": "Suggested searches" }, suggestions.map((suggestion) => /* @__PURE__ */ React.createElement("button", { key: suggestion, type: "button", onClick: () => handleSuggestion(suggestion) }, suggestion)))), searched && !loading && results.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "empty-state surface-card" }, /* @__PURE__ */ React.createElement(Search, { size: 34, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("h2", null, "No results for \u201C", debouncedQuery, "\u201D"), /* @__PURE__ */ React.createElement("p", null, "Try a generic name, alternate spelling, or a broader condition.")), results.length > 0 && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "results-topline" }, /* @__PURE__ */ React.createElement("p", null, results.length, " result", results.length !== 1 ? "s" : "", " for ", /* @__PURE__ */ React.createElement("strong", null, debouncedQuery)), /* @__PURE__ */ React.createElement("span", null, "Educational information only")), /* @__PURE__ */ React.createElement("div", { className: "results-grid" }, results.map((result) => {
-    const cfg = TYPE_CONFIG[result.type] ?? TYPE_CONFIG.drug;
-    return /* @__PURE__ */ React.createElement(
-      Link,
-      {
-        key: result.id,
-        href: `/treatment/${encodeURIComponent(result.name)}?type=${result.type === "drug" || result.type === "supplement" ? "drug" : "condition"}`,
-        className: "result-card surface-card"
-      },
-      /* @__PURE__ */ React.createElement("div", { className: "result-card-header" }, /* @__PURE__ */ React.createElement("span", { className: `type-badge ${cfg.className}` }, cfg.icon, cfg.label), /* @__PURE__ */ React.createElement("span", { className: "result-source" }, result.source)),
-      /* @__PURE__ */ React.createElement("h2", null, titleCase(result.name)),
-      result.genericName && /* @__PURE__ */ React.createElement("p", { className: "generic-name" }, "Generic: ", titleCase(result.genericName)),
-      /* @__PURE__ */ React.createElement("p", { className: "result-summary" }, result.summary || `Open the full result from ${result.source}.`),
-      /* @__PURE__ */ React.createElement("span", { className: "result-link" }, "View details")
-    );
-  })))))), /* @__PURE__ */ React.createElement(Footer, null), /* @__PURE__ */ React.createElement("style", null, `
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "page search-page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Navbar, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("main", { id: "main-content", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("section", { className: "search-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MedicalMotion, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "section-shell search-shell", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "eyebrow", children: "FDA, NIH, Health.gov, and NLM" }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h1", { className: "page-title", children: "Search the treatment database." }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "page-copy", children: "Find drugs, supplements, conditions, symptoms, and procedures with official source links kept close to each result." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("form", { className: "search-form", role: "search", onSubmit: (event) => event.preventDefault(), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("label", { htmlFor: "medical-search", className: "search-label", children: "Search medical information" }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "search-input-wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Search, { size: 22, "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+                "input",
+                {
+                  id: "medical-search",
+                  type: "search",
+                  placeholder: 'Try "aspirin", "headache", or "MRI scan"',
+                  value: query,
+                  onChange: handleInput,
+                  autoFocus: true
+                }
+              ),
+              loading && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LoaderCircle, { className: "loading-icon", size: 22, "aria-label": "Loading results" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "filter-group", "aria-label": "Filter search results", children: ["all", "drug", "condition"].map((filterOption) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+              "button",
+              {
+                type: "button",
+                className: filter === filterOption ? "active" : "",
+                onClick: () => setFilter(filterOption),
+                "aria-pressed": filter === filterOption,
+                children: filterOption === "all" ? "All" : filterOption === "drug" ? "Drugs & supplements" : "Conditions & procedures"
+              },
+              filterOption
+            )) })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("section", { className: "results-section", "aria-live": "polite", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "section-shell", children: [
+        !searched && !loading && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "empty-state surface-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Database, { size: 34, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h2", { children: "Start with a term, brand name, symptom, or procedure." }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { children: "Live results are pulled from FDA OpenFDA, NIH MedlinePlus, Health.gov, and NLM RxNav." }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "suggestion-list", "aria-label": "Suggested searches", children: suggestions.map((suggestion) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { type: "button", onClick: () => handleSuggestion(suggestion), children: suggestion }, suggestion)) })
+        ] }),
+        searched && !loading && results.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "empty-state surface-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Search, { size: 34, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("h2", { children: [
+            "No results for \u201C",
+            debouncedQuery,
+            "\u201D"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { children: "Try a generic name, alternate spelling, or a broader condition." })
+        ] }),
+        results.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "results-topline", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { children: [
+              results.length,
+              " result",
+              results.length !== 1 ? "s" : "",
+              " for ",
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("strong", { children: debouncedQuery })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: "Educational information only" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "results-grid", children: results.map((result) => {
+            const cfg = TYPE_CONFIG[result.type] ?? TYPE_CONFIG.drug;
+            return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+              Link,
+              {
+                href: `/treatment/${encodeURIComponent(result.name)}?type=${result.type === "drug" || result.type === "supplement" ? "drug" : "condition"}`,
+                className: "result-card surface-card",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "result-card-header", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: `type-badge ${cfg.className}`, children: [
+                      cfg.icon,
+                      cfg.label
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "result-source", children: result.source })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h2", { children: titleCase(result.name) }),
+                  result.genericName && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "generic-name", children: [
+                    "Generic: ",
+                    titleCase(result.genericName)
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "result-summary", children: result.summary || `Open the full result from ${result.source}.` }),
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "result-link", children: "View details" })
+                ]
+              },
+              result.id
+            );
+          }) })
+        ] })
+      ] }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Footer, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("style", { children: `
         .search-hero {
+          position: relative;
+          overflow: hidden;
           background:
             linear-gradient(120deg, rgba(16, 44, 47, 0.95), rgba(25, 87, 84, 0.88)),
             url("https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1800&q=80");
@@ -31579,11 +32034,13 @@ function SearchPage() {
             flex-direction: column;
           }
         }
-      `));
+      ` })
+  ] });
 }
 
 // client/src/pages/TreatmentDetailPage.tsx
-var import_react12 = __toESM(require_react(), 1);
+var import_react13 = __toESM(require_react(), 1);
+var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
 function TreatmentDetailPage() {
   const params = useParams();
   const name = params?.name;
@@ -31591,9 +32048,9 @@ function TreatmentDetailPage() {
   const searchParams = new URLSearchParams(search);
   const type = searchParams.get("type") || "drug";
   const decodedName = decodeURIComponent(name || "");
-  const [detail, setDetail] = (0, import_react12.useState)(null);
-  const [loading, setLoading] = (0, import_react12.useState)(true);
-  (0, import_react12.useEffect)(() => {
+  const [detail, setDetail] = (0, import_react13.useState)(null);
+  const [loading, setLoading] = (0, import_react13.useState)(true);
+  (0, import_react13.useEffect)(() => {
     let cancelled = false;
     setLoading(true);
     getMockDetail(decodedName, type).then((result) => {
@@ -31606,16 +32063,86 @@ function TreatmentDetailPage() {
     };
   }, [decodedName, type]);
   const sections = detail ? [
-    { title: "Overview", content: detail.purpose || detail.description, icon: /* @__PURE__ */ React.createElement(BookOpen, { size: 19, "aria-hidden": "true" }) },
-    { title: "How it works", content: detail.howItWorks, icon: /* @__PURE__ */ React.createElement(Beaker, { size: 19, "aria-hidden": "true" }) },
-    { title: "Dosage and administration", content: detail.dosage, icon: /* @__PURE__ */ React.createElement(BookOpen, { size: 19, "aria-hidden": "true" }) },
-    { title: "Side effects", content: detail.sideEffects, icon: /* @__PURE__ */ React.createElement(TriangleAlert, { size: 19, "aria-hidden": "true" }) },
-    { title: "Warnings", content: detail.warnings, icon: /* @__PURE__ */ React.createElement(ShieldAlert, { size: 19, "aria-hidden": "true" }) },
-    { title: "Drug interactions", content: detail.interactions, icon: /* @__PURE__ */ React.createElement(TriangleAlert, { size: 19, "aria-hidden": "true" }) },
-    { title: "Contraindications", content: detail.contraindications, icon: /* @__PURE__ */ React.createElement(ShieldAlert, { size: 19, "aria-hidden": "true" }) },
-    { title: "Storage", content: detail.storage, icon: /* @__PURE__ */ React.createElement(BookOpen, { size: 19, "aria-hidden": "true" }) }
+    { title: "Overview", content: detail.purpose || detail.description, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(BookOpen, { size: 19, "aria-hidden": "true" }) },
+    { title: "How it works", content: detail.howItWorks, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Beaker, { size: 19, "aria-hidden": "true" }) },
+    { title: "Dosage and administration", content: detail.dosage, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(BookOpen, { size: 19, "aria-hidden": "true" }) },
+    { title: "Side effects", content: detail.sideEffects, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(TriangleAlert, { size: 19, "aria-hidden": "true" }) },
+    { title: "Warnings", content: detail.warnings, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ShieldAlert, { size: 19, "aria-hidden": "true" }) },
+    { title: "Drug interactions", content: detail.interactions, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(TriangleAlert, { size: 19, "aria-hidden": "true" }) },
+    { title: "Contraindications", content: detail.contraindications, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ShieldAlert, { size: 19, "aria-hidden": "true" }) },
+    { title: "Storage", content: detail.storage, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(BookOpen, { size: 19, "aria-hidden": "true" }) }
   ].filter((section) => section.content && section.content.length > 10) : [];
-  return /* @__PURE__ */ React.createElement("div", { className: "page detail-page" }, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", { id: "main-content" }, loading ? /* @__PURE__ */ React.createElement("section", { className: "detail-loading", "aria-live": "polite" }, /* @__PURE__ */ React.createElement(LoaderCircle, { size: 38, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("p", null, "Loading official source data...")) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("section", { className: "detail-hero" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell" }, /* @__PURE__ */ React.createElement(Link, { href: "/search", className: "back-link" }, /* @__PURE__ */ React.createElement(ArrowLeft, { size: 18, "aria-hidden": "true" }), "Back to search"), /* @__PURE__ */ React.createElement("span", { className: "detail-type" }, type === "drug" ? "Drug or medication" : "Condition or procedure"), /* @__PURE__ */ React.createElement("h1", null, titleCase(detail?.name || decodedName)), /* @__PURE__ */ React.createElement("div", { className: "detail-meta-grid" }, detail?.genericName && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", null, "Generic name"), /* @__PURE__ */ React.createElement("strong", null, titleCase(detail.genericName))), detail?.manufacturer && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", null, "Manufacturer"), /* @__PURE__ */ React.createElement("strong", null, detail.manufacturer)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", null, "Source"), /* @__PURE__ */ React.createElement("strong", null, detail?.source || "FDA / NIH"))), /* @__PURE__ */ React.createElement("a", { href: detail?.sourceUrl || "#", target: "_blank", rel: "noopener noreferrer", className: "source-link" }, "View official source", /* @__PURE__ */ React.createElement(ExternalLink, { size: 16, "aria-hidden": "true" })))), /* @__PURE__ */ React.createElement("section", { className: "detail-content" }, /* @__PURE__ */ React.createElement("div", { className: "section-shell detail-layout" }, /* @__PURE__ */ React.createElement("aside", { className: "disclaimer-card surface-card" }, /* @__PURE__ */ React.createElement(ShieldAlert, { size: 22, "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("h2", null, "Medical disclaimer"), /* @__PURE__ */ React.createElement("p", null, "This information is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a doctor or pharmacist.")), /* @__PURE__ */ React.createElement("div", { className: "detail-sections" }, !detail && /* @__PURE__ */ React.createElement("div", { className: "surface-card fallback-card" }, /* @__PURE__ */ React.createElement("h2", null, "We could not load full details for ", decodedName, "."), /* @__PURE__ */ React.createElement("p", null, "Try searching directly on", " ", /* @__PURE__ */ React.createElement("a", { href: `https://www.fda.gov/search?s=${encodeURIComponent(decodedName)}`, target: "_blank", rel: "noopener noreferrer" }, "FDA.gov"), " ", "or", " ", /* @__PURE__ */ React.createElement("a", { href: `https://medlineplus.gov/search/?query=${encodeURIComponent(decodedName)}`, target: "_blank", rel: "noopener noreferrer" }, "MedlinePlus.gov"), ".")), sections.map((section) => /* @__PURE__ */ React.createElement("article", { className: "surface-card detail-section", key: section.title }, /* @__PURE__ */ React.createElement("h2", null, section.icon, section.title), /* @__PURE__ */ React.createElement("div", null, section.content.split("\n").filter(Boolean).map((paragraph) => /* @__PURE__ */ React.createElement("p", { key: paragraph }, paragraph)))))))))), /* @__PURE__ */ React.createElement(Footer, null), /* @__PURE__ */ React.createElement("style", null, `
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "page detail-page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Navbar, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("main", { id: "main-content", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "detail-loading", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(LoaderCircle, { size: 38, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: "Loading official source data..." })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "detail-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(MedicalMotion, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "section-shell", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(Link, { href: "/search", className: "back-link", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ArrowLeft, { size: 18, "aria-hidden": "true" }),
+            "Back to search"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "detail-type", children: type === "drug" ? "Drug or medication" : "Condition or procedure" }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h1", { children: titleCase(detail?.name || decodedName) }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "detail-meta-grid", children: [
+            detail?.genericName && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: "Generic name" }),
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: titleCase(detail.genericName) })
+            ] }),
+            detail?.manufacturer && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: "Manufacturer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: detail.manufacturer })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: "Source" }),
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: detail?.source || "FDA / NIH" })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("a", { href: detail?.sourceUrl || "#", target: "_blank", rel: "noopener noreferrer", className: "source-link", children: [
+            "View official source",
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ExternalLink, { size: 16, "aria-hidden": "true" })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("section", { className: "detail-content", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "section-shell detail-layout", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("aside", { className: "disclaimer-card surface-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ShieldAlert, { size: 22, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { children: "Medical disclaimer" }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: "This information is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a doctor or pharmacist." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "detail-sections", children: [
+          !detail && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "surface-card fallback-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("h2", { children: [
+              "We could not load full details for ",
+              decodedName,
+              "."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { children: [
+              "Try searching directly on",
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("a", { href: `https://www.fda.gov/search?s=${encodeURIComponent(decodedName)}`, target: "_blank", rel: "noopener noreferrer", children: "FDA.gov" }),
+              " ",
+              "or",
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("a", { href: `https://medlineplus.gov/search/?query=${encodeURIComponent(decodedName)}`, target: "_blank", rel: "noopener noreferrer", children: "MedlinePlus.gov" }),
+              "."
+            ] })
+          ] }),
+          sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("article", { className: "surface-card detail-section", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("h2", { children: [
+              section.icon,
+              section.title
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { children: section.content.split("\n").filter(Boolean).map((paragraph) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: paragraph }, paragraph)) })
+          ] }, section.title))
+        ] })
+      ] }) })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Footer, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("style", { children: `
         .detail-loading {
           min-height: 55vh;
           display: grid;
@@ -31635,6 +32162,8 @@ function TreatmentDetailPage() {
         }
 
         .detail-hero {
+          position: relative;
+          overflow: hidden;
           padding: 3.5rem 0 3rem;
           background:
             linear-gradient(120deg, rgba(16, 44, 47, 0.96), rgba(25, 87, 84, 0.88)),
@@ -31779,20 +32308,35 @@ function TreatmentDetailPage() {
             position: static;
           }
         }
-      `));
+      ` })
+  ] });
 }
 
 // client/src/App.tsx
+var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
 function Router2() {
-  return /* @__PURE__ */ React.createElement(Switch, null, /* @__PURE__ */ React.createElement(Route, { path: "/", component: Home }), /* @__PURE__ */ React.createElement(Route, { path: "/about", component: About }), /* @__PURE__ */ React.createElement(Route, { path: "/faq", component: FAQ }), /* @__PURE__ */ React.createElement(Route, { path: "/get-involved", component: GetInvolved }), /* @__PURE__ */ React.createElement(Route, { path: "/search", component: SearchPage }), /* @__PURE__ */ React.createElement(Route, { path: "/treatment/:name", component: TreatmentDetailPage }), /* @__PURE__ */ React.createElement(Route, { path: "/404", component: NotFound }), /* @__PURE__ */ React.createElement(Route, { component: NotFound }));
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(Switch, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/", component: Home }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/about", component: About }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/faq", component: FAQ }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/get-involved", component: GetInvolved }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/search", component: SearchPage }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/treatment/:name", component: TreatmentDetailPage }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { path: "/404", component: NotFound }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Route, { component: NotFound })
+  ] });
 }
 function App() {
-  return /* @__PURE__ */ React.createElement(ErrorBoundary_default, null, /* @__PURE__ */ React.createElement(ThemeProvider, { defaultTheme: "light" }, /* @__PURE__ */ React.createElement(TooltipProvider2, null, /* @__PURE__ */ React.createElement(Toaster3, null), /* @__PURE__ */ React.createElement(Router2, null))));
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ErrorBoundary_default, { children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ThemeProvider, { defaultTheme: "light", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(TooltipProvider2, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Toaster3, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Router2, {})
+  ] }) }) });
 }
 var App_default = App;
 
 // client/src/main.tsx
-(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App_default, null));
+var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
+(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime27.jsx)(App_default, {}));
 /*! Bundled license information:
 
 scheduler/cjs/scheduler.development.js:
