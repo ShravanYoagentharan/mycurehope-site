@@ -15,20 +15,27 @@ type Person = {
 
 const people: Person[] = [
   {
-    initials: "BC",
-    name: "Brad Cao",
-    role: "Cofounder & Tech Lead",
-    group: "Founder",
-    bio: "Columbia University student overseeing the search build and technical development. Co-developed the open-source disease treatment database serving tens of thousands of users globally.",
-    email: "bcao4049@gmail.com",
-  },
-  {
     initials: "SY",
     name: "Shravan Yoagentharan",
-    role: "Cofounder & Architecture Lead",
+    role: "Cofounder",
     group: "Founder",
     bio: "Centennial High School, Ellicott City student leading technical architecture and platform expansion for the disease treatment database.",
     email: "ShravanYoagentharan@gmail.com",
+  },
+  {
+    initials: "CC",
+    name: "Carolyn Cao",
+    role: "Cofounder",
+    group: "Founder",
+    bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
+  },
+  {
+    initials: "BC",
+    name: "Brad Cao",
+    role: "Cofounder",
+    group: "Founder",
+    bio: "Columbia University student overseeing the search build and technical development. Co-developed the open-source disease treatment database serving tens of thousands of users globally.",
+    email: "bcao4049@gmail.com",
   },
   {
     initials: "MS",
