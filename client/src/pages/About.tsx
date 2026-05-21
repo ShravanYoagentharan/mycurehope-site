@@ -28,6 +28,7 @@ const people: Person[] = [
     role: "Cofounder",
     group: "Founder",
     bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
+    email: "CaoCarolyn4@gmail.com",
   },
   {
     initials: "BC",
@@ -43,6 +44,7 @@ const people: Person[] = [
     role: "Cofounder",
     group: "Founder",
     bio: "University of California, Berkeley student and cofounder helping advance MyCureHope's mission to make treatment information easier to access and understand.",
+    email: "MarkShi@berkeley.edu",
   },
   {
     initials: "SC",
@@ -50,13 +52,6 @@ const people: Person[] = [
     role: "Medical Advisor",
     group: "Advisor",
     bio: "MD at St. Agnes Hospital in Baltimore. Supports clinical accuracy and professional standards across the platform.",
-  },
-  {
-    initials: "MP",
-    name: "Medical Professionals",
-    role: "Advisory Network",
-    group: "Advisor",
-    bio: "FDA-affiliated and hospital specialists who review, validate, and improve the platform's medical information standards.",
   },
 ];
 
