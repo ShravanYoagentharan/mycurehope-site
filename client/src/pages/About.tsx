@@ -11,6 +11,7 @@ type Person = {
   bio: string;
   email?: string;
   group: "Founder" | "Advisor";
+  hideGroupLabel?: boolean;
 };
 
 const people: Person[] = [
@@ -27,6 +28,7 @@ const people: Person[] = [
     name: "Carolyn Cao",
     role: "Technical Lead",
     group: "Founder",
+    hideGroupLabel: true,
     bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
     email: "CaoCarolyn4@gmail.com",
   },
@@ -110,7 +112,7 @@ export default function About() {
                   {person.initials}
                 </div>
                 <div className="person-meta">
-                  <span>{person.group}</span>
+                  {!person.hideGroupLabel && <span>{person.group}</span>}
                   <h3>{person.name}</h3>
                   <p className="person-role">{person.role}</p>
                 </div>

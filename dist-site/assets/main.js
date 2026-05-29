@@ -30713,6 +30713,7 @@ var people = [
     name: "Carolyn Cao",
     role: "Technical Lead",
     group: "Founder",
+    hideGroupLabel: true,
     bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
     email: "CaoCarolyn4@gmail.com"
   },
@@ -30775,7 +30776,7 @@ function About() {
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "people-section", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "section-shell people-grid", children: people.map((person) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: "person-card surface-card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: `person-initials ${person.group === "Advisor" ? "advisor" : ""}`, children: person.initials }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "person-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: person.group }),
+          !person.hideGroupLabel && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: person.group }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: person.name }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "person-role", children: person.role })
         ] }),
