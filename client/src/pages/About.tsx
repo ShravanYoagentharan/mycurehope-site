@@ -25,7 +25,7 @@ const people: Person[] = [
   {
     initials: "CC",
     name: "Carolyn Cao",
-    role: "Cofounder",
+    role: "Technical Lead",
     group: "Founder",
     bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
     email: "CaoCarolyn4@gmail.com",
@@ -45,6 +45,13 @@ const people: Person[] = [
     group: "Founder",
     bio: "University of California, Berkeley student and cofounder helping advance MyCureHope's mission to make treatment information easier to access and understand.",
     email: "MarkShi@berkeley.edu",
+  },
+  {
+    initials: "JY",
+    name: "Jason Yu",
+    role: "Cofounder",
+    group: "Founder",
+    bio: "Winston Churchill High School student and cofounder helping advance MyCureHope's mission to make trusted medical information easier to access.",
   },
   {
     initials: "SC",
