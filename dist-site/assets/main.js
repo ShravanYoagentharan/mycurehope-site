@@ -32067,6 +32067,72 @@ function SearchPage() {
 // client/src/pages/TreatmentDetailPage.tsx
 var import_react13 = __toESM(require_react(), 1);
 var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
+var sectionHeadingPattern = /\b(\d{1,2}(?:\.\d+)?\s+(?:[A-Z][A-Z/&,-]+|[A-Z][a-z]+)(?:\s+(?:[A-Z][A-Z/&,-]+|[A-Z][a-z]+)){0,5})\b/g;
+function normalizeMedicalText(text, sectionTitle) {
+  return text.replace(/\u00a0/g, " ").replace(/[●▪◦]/g, "\u2022").replace(/\s*•\s*/g, " \u2022 ").replace(/\s+/g, " ").replace(/\[\s+/g, "[").replace(/\s+\]/g, "]").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/\s+([,.;:])/g, "$1").replace(/([.;:])(?=\S)/g, "$1 ").replace(new RegExp(`^\\s*\\d{1,2}(?:\\.\\d+)?\\s+${sectionTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "").trim();
+}
+function sentenceBlocks(text) {
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map((part) => part.trim()).filter(Boolean);
+  const blocks = [];
+  let current = "";
+  for (const sentence of sentences.length ? sentences : [text]) {
+    if ((current + " " + sentence).trim().length > 420 && current) {
+      blocks.push({ type: "paragraph", text: current });
+      current = sentence;
+    } else {
+      current = `${current} ${sentence}`.trim();
+    }
+  }
+  if (current) blocks.push({ type: "paragraph", text: current });
+  return blocks;
+}
+function formatMedicalContent(text, sectionTitle) {
+  const normalized = normalizeMedicalText(text, sectionTitle);
+  if (!normalized) return [];
+  const withHeadings = normalized.replace(sectionHeadingPattern, "\n$1\n");
+  const pieces = withHeadings.split(/\n+/).map((part) => part.trim()).filter(Boolean);
+  const blocks = [];
+  for (const piece of pieces) {
+    const headingOnly = piece.match(/^\d{1,2}(?:\.\d+)?\s+[A-Za-z][A-Za-z\s/&,-]{3,}$/);
+    if (headingOnly && piece.length < 80) {
+      blocks.push({ type: "heading", text: piece.replace(/^\d{1,2}(?:\.\d+)?\s+/, "") });
+      continue;
+    }
+    if (piece.includes("\u2022")) {
+      const [lead, ...items] = piece.split("\u2022").map((part) => part.trim()).filter(Boolean);
+      if (lead && !/^[,.;:]$/.test(lead)) {
+        blocks.push(...sentenceBlocks(lead));
+      }
+      const cleanItems = items.map((item) => item.replace(/[.;:,]+$/, "").trim()).filter((item) => item.length > 1);
+      if (cleanItems.length) blocks.push({ type: "list", items: cleanItems });
+      continue;
+    }
+    blocks.push(...sentenceBlocks(piece));
+  }
+  return blocks.length ? blocks : [{ type: "paragraph", text: normalized }];
+}
+function DetailContentSection({ section }) {
+  const [expanded, setExpanded] = (0, import_react13.useState)(false);
+  const blocks = formatMedicalContent(section.content, section.title);
+  const shouldCollapse = blocks.length > 5 || section.content.length > 1400;
+  const visibleBlocks = shouldCollapse && !expanded ? blocks.slice(0, 5) : blocks;
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("article", { className: "surface-card detail-section", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("h2", { children: [
+      section.icon,
+      section.title
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "formatted-medical-copy", children: visibleBlocks.map((block, index2) => {
+      if (block.type === "heading") {
+        return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { children: block.text }, `${block.text}-${index2}`);
+      }
+      if (block.type === "list") {
+        return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("ul", { children: block.items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("li", { children: item }, item)) }, `list-${index2}`);
+      }
+      return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: block.text }, `${block.text}-${index2}`);
+    }) }),
+    shouldCollapse && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("button", { type: "button", className: "section-toggle", onClick: () => setExpanded((open) => !open), children: expanded ? "Show less" : "Show more from official label" })
+  ] });
+}
 function TreatmentDetailPage() {
   const params = useParams();
   const name = params?.name;
@@ -32097,7 +32163,7 @@ function TreatmentDetailPage() {
     { title: "Drug interactions", content: detail.interactions, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(TriangleAlert, { size: 19, "aria-hidden": "true" }) },
     { title: "Contraindications", content: detail.contraindications, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ShieldAlert, { size: 19, "aria-hidden": "true" }) },
     { title: "Storage", content: detail.storage, icon: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(BookOpen, { size: 19, "aria-hidden": "true" }) }
-  ].filter((section) => section.content && section.content.length > 10) : [];
+  ].filter((section) => Boolean(section.content && section.content.length > 10)) : [];
   return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "page detail-page", children: [
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Navbar, {}),
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("main", { id: "main-content", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "detail-loading", "aria-live": "polite", children: [
@@ -32157,13 +32223,7 @@ function TreatmentDetailPage() {
               "."
             ] })
           ] }),
-          sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("article", { className: "surface-card detail-section", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("h2", { children: [
-              section.icon,
-              section.title
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { children: section.content.split("\n").filter(Boolean).map((paragraph) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: paragraph }, paragraph)) })
-          ] }, section.title))
+          sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(DetailContentSection, { section }, section.title))
         ] })
       ] }) })
     ] }) }),
@@ -32283,7 +32343,7 @@ function TreatmentDetailPage() {
         .fallback-card p,
         .detail-section p {
           color: #536769;
-          line-height: 1.75;
+          line-height: 1.7;
         }
 
         .detail-sections {
@@ -32293,7 +32353,8 @@ function TreatmentDetailPage() {
 
         .fallback-card,
         .detail-section {
-          padding: 1.35rem;
+          padding: 1.45rem;
+          overflow: hidden;
         }
 
         .fallback-card h2,
@@ -32306,18 +32367,76 @@ function TreatmentDetailPage() {
           display: flex;
           align-items: center;
           gap: 0.55rem;
+          color: #102c2f;
         }
 
         .detail-section h2 svg {
           color: #195754;
         }
 
+        .formatted-medical-copy {
+          max-width: 76ch;
+        }
+
+        .formatted-medical-copy h3 {
+          margin: 1.15rem 0 0.45rem;
+          color: #195754;
+          font-size: 0.92rem;
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+
         .detail-section p {
           margin: 0 0 0.9rem;
+          font-size: 1rem;
+          overflow-wrap: anywhere;
         }
 
         .detail-section p:last-child {
           margin-bottom: 0;
+        }
+
+        .formatted-medical-copy ul {
+          display: grid;
+          gap: 0.45rem;
+          margin: 0.65rem 0 1rem;
+          padding: 0;
+          list-style: none;
+        }
+
+        .formatted-medical-copy li {
+          position: relative;
+          padding-left: 1.2rem;
+          color: #536769;
+          font-size: 1rem;
+          line-height: 1.65;
+        }
+
+        .formatted-medical-copy li::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.72em;
+          width: 6px;
+          height: 6px;
+          border-radius: 999px;
+          background: #195754;
+        }
+
+        .section-toggle {
+          margin-top: 0.5rem;
+          border: 1px solid rgba(25, 87, 84, 0.18);
+          border-radius: 999px;
+          background: #eef4ef;
+          color: #195754;
+          padding: 0.62rem 0.9rem;
+          font-weight: 900;
+        }
+
+        .section-toggle:hover {
+          background: #195754;
+          color: #fff;
         }
 
         .fallback-card a {

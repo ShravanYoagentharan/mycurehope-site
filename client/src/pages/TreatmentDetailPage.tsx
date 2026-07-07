@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { AlertTriangle, ArrowLeft, Beaker, BookOpen, ExternalLink, Loader2, ShieldAlert } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -6,6 +7,125 @@ import Footer from "@/components/Footer";
 import MedicalMotion from "@/components/MedicalMotion";
 import { getMockDetail, type SearchResult } from "@/lib/mockData";
 import { titleCase } from "@/lib/utils";
+
+type DetailSection = {
+  title: string;
+  content: string;
+  icon: ReactElement;
+};
+
+type ContentBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] };
+
+const sectionHeadingPattern =
+  /\b(\d{1,2}(?:\.\d+)?\s+(?:[A-Z][A-Z/&,-]+|[A-Z][a-z]+)(?:\s+(?:[A-Z][A-Z/&,-]+|[A-Z][a-z]+)){0,5})\b/g;
+
+function normalizeMedicalText(text: string, sectionTitle: string) {
+  return text
+    .replace(/\u00a0/g, " ")
+    .replace(/[●▪◦]/g, "•")
+    .replace(/\s*•\s*/g, " • ")
+    .replace(/\s+/g, " ")
+    .replace(/\[\s+/g, "[")
+    .replace(/\s+\]/g, "]")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/\s+([,.;:])/g, "$1")
+    .replace(/([.;:])(?=\S)/g, "$1 ")
+    .replace(new RegExp(`^\\s*\\d{1,2}(?:\\.\\d+)?\\s+${sectionTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "")
+    .trim();
+}
+
+function sentenceBlocks(text: string): ContentBlock[] {
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map((part) => part.trim()).filter(Boolean);
+  const blocks: ContentBlock[] = [];
+  let current = "";
+
+  for (const sentence of sentences.length ? sentences : [text]) {
+    if ((current + " " + sentence).trim().length > 420 && current) {
+      blocks.push({ type: "paragraph", text: current });
+      current = sentence;
+    } else {
+      current = `${current} ${sentence}`.trim();
+    }
+  }
+
+  if (current) blocks.push({ type: "paragraph", text: current });
+  return blocks;
+}
+
+function formatMedicalContent(text: string, sectionTitle: string): ContentBlock[] {
+  const normalized = normalizeMedicalText(text, sectionTitle);
+  if (!normalized) return [];
+
+  const withHeadings = normalized.replace(sectionHeadingPattern, "\n$1\n");
+  const pieces = withHeadings.split(/\n+/).map((part) => part.trim()).filter(Boolean);
+  const blocks: ContentBlock[] = [];
+
+  for (const piece of pieces) {
+    const headingOnly = piece.match(/^\d{1,2}(?:\.\d+)?\s+[A-Za-z][A-Za-z\s/&,-]{3,}$/);
+    if (headingOnly && piece.length < 80) {
+      blocks.push({ type: "heading", text: piece.replace(/^\d{1,2}(?:\.\d+)?\s+/, "") });
+      continue;
+    }
+
+    if (piece.includes("•")) {
+      const [lead, ...items] = piece.split("•").map((part) => part.trim()).filter(Boolean);
+      if (lead && !/^[,.;:]$/.test(lead)) {
+        blocks.push(...sentenceBlocks(lead));
+      }
+      const cleanItems = items
+        .map((item) => item.replace(/[.;:,]+$/, "").trim())
+        .filter((item) => item.length > 1);
+      if (cleanItems.length) blocks.push({ type: "list", items: cleanItems });
+      continue;
+    }
+
+    blocks.push(...sentenceBlocks(piece));
+  }
+
+  return blocks.length ? blocks : [{ type: "paragraph", text: normalized }];
+}
+
+function DetailContentSection({ section }: { section: DetailSection }) {
+  const [expanded, setExpanded] = useState(false);
+  const blocks = formatMedicalContent(section.content, section.title);
+  const shouldCollapse = blocks.length > 5 || section.content.length > 1400;
+  const visibleBlocks = shouldCollapse && !expanded ? blocks.slice(0, 5) : blocks;
+
+  return (
+    <article className="surface-card detail-section">
+      <h2>
+        {section.icon}
+        {section.title}
+      </h2>
+      <div className="formatted-medical-copy">
+        {visibleBlocks.map((block, index) => {
+          if (block.type === "heading") {
+            return <h3 key={`${block.text}-${index}`}>{block.text}</h3>;
+          }
+          if (block.type === "list") {
+            return (
+              <ul key={`list-${index}`}>
+                {block.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            );
+          }
+          return <p key={`${block.text}-${index}`}>{block.text}</p>;
+        })}
+      </div>
+      {shouldCollapse && (
+        <button type="button" className="section-toggle" onClick={() => setExpanded((open) => !open)}>
+          {expanded ? "Show less" : "Show more from official label"}
+        </button>
+      )}
+    </article>
+  );
+}
 
 export default function TreatmentDetailPage() {
   const params = useParams<{ name: string }>();
@@ -32,7 +152,7 @@ export default function TreatmentDetailPage() {
     };
   }, [decodedName, type]);
 
-  const sections = detail
+  const sections: DetailSection[] = detail
     ? [
         { title: "Overview", content: detail.purpose || detail.description, icon: <BookOpen size={19} aria-hidden="true" /> },
         { title: "How it works", content: detail.howItWorks, icon: <Beaker size={19} aria-hidden="true" /> },
@@ -42,7 +162,7 @@ export default function TreatmentDetailPage() {
         { title: "Drug interactions", content: detail.interactions, icon: <AlertTriangle size={19} aria-hidden="true" /> },
         { title: "Contraindications", content: detail.contraindications, icon: <ShieldAlert size={19} aria-hidden="true" /> },
         { title: "Storage", content: detail.storage, icon: <BookOpen size={19} aria-hidden="true" /> },
-      ].filter((section) => section.content && section.content.length > 10)
+      ].filter((section): section is DetailSection => Boolean(section.content && section.content.length > 10))
     : [];
 
   return (
@@ -121,17 +241,7 @@ export default function TreatmentDetailPage() {
                   )}
 
                   {sections.map((section) => (
-                    <article className="surface-card detail-section" key={section.title}>
-                      <h2>
-                        {section.icon}
-                        {section.title}
-                      </h2>
-                      <div>
-                        {section.content!.split("\n").filter(Boolean).map((paragraph) => (
-                          <p key={paragraph}>{paragraph}</p>
-                        ))}
-                      </div>
-                    </article>
+                    <DetailContentSection section={section} key={section.title} />
                   ))}
                 </div>
               </div>
@@ -256,7 +366,7 @@ export default function TreatmentDetailPage() {
         .fallback-card p,
         .detail-section p {
           color: #536769;
-          line-height: 1.75;
+          line-height: 1.7;
         }
 
         .detail-sections {
@@ -266,7 +376,8 @@ export default function TreatmentDetailPage() {
 
         .fallback-card,
         .detail-section {
-          padding: 1.35rem;
+          padding: 1.45rem;
+          overflow: hidden;
         }
 
         .fallback-card h2,
@@ -279,18 +390,76 @@ export default function TreatmentDetailPage() {
           display: flex;
           align-items: center;
           gap: 0.55rem;
+          color: #102c2f;
         }
 
         .detail-section h2 svg {
           color: #195754;
         }
 
+        .formatted-medical-copy {
+          max-width: 76ch;
+        }
+
+        .formatted-medical-copy h3 {
+          margin: 1.15rem 0 0.45rem;
+          color: #195754;
+          font-size: 0.92rem;
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+
         .detail-section p {
           margin: 0 0 0.9rem;
+          font-size: 1rem;
+          overflow-wrap: anywhere;
         }
 
         .detail-section p:last-child {
           margin-bottom: 0;
+        }
+
+        .formatted-medical-copy ul {
+          display: grid;
+          gap: 0.45rem;
+          margin: 0.65rem 0 1rem;
+          padding: 0;
+          list-style: none;
+        }
+
+        .formatted-medical-copy li {
+          position: relative;
+          padding-left: 1.2rem;
+          color: #536769;
+          font-size: 1rem;
+          line-height: 1.65;
+        }
+
+        .formatted-medical-copy li::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.72em;
+          width: 6px;
+          height: 6px;
+          border-radius: 999px;
+          background: #195754;
+        }
+
+        .section-toggle {
+          margin-top: 0.5rem;
+          border: 1px solid rgba(25, 87, 84, 0.18);
+          border-radius: 999px;
+          background: #eef4ef;
+          color: #195754;
+          padding: 0.62rem 0.9rem;
+          font-weight: 900;
+        }
+
+        .section-toggle:hover {
+          background: #195754;
+          color: #fff;
         }
 
         .fallback-card a {
