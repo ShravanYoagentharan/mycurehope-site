@@ -38,8 +38,62 @@ function normalizeMedicalText(text: string, sectionTitle: string) {
     .trim();
 }
 
+function blockKey(text: string) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function cleanHeading(text: string) {
+  const withoutNumber = text.replace(/^\d{1,2}(?:\.\d+)?\s+/, "").trim();
+  const knownHeadings = [
+    "INDICATIONS AND USAGE",
+    "CLINICAL PHARMACOLOGY",
+    "MECHANISM OF ACTION",
+    "PHARMACODYNAMICS",
+    "PHARMACOKINETICS",
+    "DOSAGE AND ADMINISTRATION",
+    "ADVERSE REACTIONS",
+    "DRUG INTERACTIONS",
+    "CONTRAINDICATIONS",
+    "WARNINGS",
+    "STORAGE AND HANDLING",
+  ];
+
+  const upper = withoutNumber.toUpperCase();
+  const match = knownHeadings.find((heading) => upper.startsWith(heading));
+  if (match) {
+    return match.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+  }
+
+  return withoutNumber;
+}
+
+function cleanListItem(text: string) {
+  return text
+    .replace(/\b(the management of|management of)\s*$/i, "")
+    .replace(/\bNaproxen tablets.*$/i, "")
+    .replace(/\bNaproxen sodium tablets.*$/i, "")
+    .replace(/\btablets and naproxen sodium tablets.*$/i, "")
+    .replace(/[.;:,]+$/g, "")
+    .trim();
+}
+
+function splitListItemWithContinuation(text: string) {
+  const continuation = text.search(/\b[A-Z][A-Za-z\s-]*(?:tablets|capsules|sodium tablets|oral suspension)\b.*\b(?:are|is|has|have|was|were)\b/);
+  if (continuation > 12) {
+    return {
+      item: text.slice(0, continuation).trim(),
+      continuation: text.slice(continuation).trim(),
+    };
+  }
+
+  return { item: text.trim(), continuation: "" };
+}
+
 function sentenceBlocks(text: string): ContentBlock[] {
-  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map((part) => part.trim()).filter(Boolean);
+  const sentences = text
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
+    .map((part) => part.trim())
+    .filter(Boolean);
   const blocks: ContentBlock[] = [];
   let current = "";
 
@@ -56,6 +110,32 @@ function sentenceBlocks(text: string): ContentBlock[] {
   return blocks;
 }
 
+function dedupeBlocks(blocks: ContentBlock[]) {
+  const seenText = new Set<string>();
+  const cleaned: ContentBlock[] = [];
+
+  for (const block of blocks) {
+    if (block.type === "list") {
+      const seenItems = new Set<string>();
+      const items = block.items.filter((item) => {
+        const key = blockKey(item);
+        if (!key || seenItems.has(key) || seenText.has(key)) return false;
+        seenItems.add(key);
+        return true;
+      });
+      if (items.length) cleaned.push({ type: "list", items });
+      continue;
+    }
+
+    const key = blockKey(block.text);
+    if (!key || seenText.has(key)) continue;
+    seenText.add(key);
+    cleaned.push(block);
+  }
+
+  return cleaned;
+}
+
 function formatMedicalContent(text: string, sectionTitle: string): ContentBlock[] {
   const normalized = normalizeMedicalText(text, sectionTitle);
   if (!normalized) return [];
@@ -67,7 +147,7 @@ function formatMedicalContent(text: string, sectionTitle: string): ContentBlock[
   for (const piece of pieces) {
     const headingOnly = piece.match(/^\d{1,2}(?:\.\d+)?\s+[A-Za-z][A-Za-z\s/&,-]{3,}$/);
     if (headingOnly && piece.length < 80) {
-      blocks.push({ type: "heading", text: piece.replace(/^\d{1,2}(?:\.\d+)?\s+/, "") });
+      blocks.push({ type: "heading", text: cleanHeading(piece) });
       continue;
     }
 
@@ -76,17 +156,26 @@ function formatMedicalContent(text: string, sectionTitle: string): ContentBlock[
       if (lead && !/^[,.;:]$/.test(lead)) {
         blocks.push(...sentenceBlocks(lead));
       }
-      const cleanItems = items
-        .map((item) => item.replace(/[.;:,]+$/, "").trim())
-        .filter((item) => item.length > 1);
+      const cleanItems: string[] = [];
+      const continuationBlocks: ContentBlock[] = [];
+
+      for (const rawItem of items) {
+        const { item, continuation } = splitListItemWithContinuation(rawItem);
+        const cleanedItem = cleanListItem(item);
+        if (cleanedItem.length > 1) cleanItems.push(cleanedItem);
+        if (continuation) continuationBlocks.push(...sentenceBlocks(continuation));
+      }
+
       if (cleanItems.length) blocks.push({ type: "list", items: cleanItems });
+      blocks.push(...continuationBlocks);
       continue;
     }
 
     blocks.push(...sentenceBlocks(piece));
   }
 
-  return blocks.length ? blocks : [{ type: "paragraph", text: normalized }];
+  const cleanedBlocks = dedupeBlocks(blocks);
+  return cleanedBlocks.length ? cleanedBlocks : [{ type: "paragraph", text: normalized }];
 }
 
 function DetailContentSection({ section }: { section: DetailSection }) {
