@@ -11,7 +11,6 @@ type Person = {
   bio: string;
   email?: string;
   group: "Founder" | "Advisor";
-  hideGroupLabel?: boolean;
 };
 
 const people: Person[] = [
@@ -28,7 +27,6 @@ const people: Person[] = [
     name: "Carolyn Cao",
     role: "Technical Lead",
     group: "Founder",
-    hideGroupLabel: true,
     bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
     email: "CaoCarolyn4@gmail.com",
   },
@@ -38,7 +36,7 @@ const people: Person[] = [
     role: "Cofounder",
     group: "Founder",
     bio: "Columbia University student overseeing the search build and technical development. Co-developed the open-source disease treatment database serving tens of thousands of users globally.",
-    email: "bcao4049@gmail.com",
+    email: "bc3316@columbia.edu",
   },
   {
     initials: "MS",
@@ -112,7 +110,7 @@ export default function About() {
                   {person.initials}
                 </div>
                 <div className="person-meta">
-                  {!person.hideGroupLabel && <span>{person.group}</span>}
+                  {person.group === "Advisor" && <span>{person.group}</span>}
                   <h3>{person.name}</h3>
                   <p className="person-role">{person.role}</p>
                 </div>
@@ -202,11 +200,13 @@ export default function About() {
 
         .people-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 1rem;
         }
 
         .person-card {
+          display: flex;
+          flex-direction: column;
           min-height: 100%;
           padding: 1.35rem;
         }
@@ -228,9 +228,14 @@ export default function About() {
         }
 
         .person-meta span {
-          display: block;
+          display: inline-flex;
+          align-items: center;
+          width: fit-content;
           margin: 1rem 0 0.3rem;
-          color: #966247;
+          border-radius: 999px;
+          background: #eef4ef;
+          color: #195754;
+          padding: 0.28rem 0.58rem;
           font-size: 0.76rem;
           font-weight: 900;
           letter-spacing: 0.08em;
@@ -249,6 +254,7 @@ export default function About() {
         }
 
         .person-card p:not(.person-role) {
+          flex: 1;
           color: #536769;
           line-height: 1.65;
         }
@@ -259,12 +265,11 @@ export default function About() {
           gap: 0.45rem;
           max-width: 100%;
           color: #195754;
-          font-size: clamp(0.72rem, 1.8vw, 0.9rem);
+          font-size: clamp(0.68rem, 1.4vw, 0.82rem);
           font-weight: 800;
           line-height: 1.35;
           text-decoration: none;
-          overflow-wrap: anywhere;
-          word-break: break-word;
+          white-space: nowrap;
         }
 
         .person-email svg {
@@ -350,9 +355,19 @@ export default function About() {
             grid-template-columns: 1fr;
           }
 
+          .people-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
           .cta-inner {
             align-items: flex-start;
             flex-direction: column;
+          }
+        }
+
+        @media (max-width: 620px) {
+          .people-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
