@@ -25,7 +25,7 @@ const people: Person[] = [
   {
     initials: "CC",
     name: "Carolyn Cao",
-    role: "Technical Lead",
+    role: "Cofounder",
     group: "Founder",
     bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
     email: "CaoCarolyn4@gmail.com",
