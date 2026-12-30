@@ -31,14 +31,6 @@ const people: Person[] = [
     email: "CaoCarolyn4@gmail.com",
   },
   {
-    initials: "BC",
-    name: "Brad Cao",
-    role: "Advisor",
-    group: "Advisor",
-    bio: "Columbia University student and advisor to MyCureHope. Co-developed the open-source disease treatment database serving tens of thousands of users globally.",
-    email: "bc3316@columbia.edu",
-  },
-  {
     initials: "MS",
     name: "Mark Shi",
     role: "Advisor",
