@@ -30701,20 +30701,20 @@ function Home() {
 var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
 var people = [
   {
-    initials: "SY",
-    name: "Shravan Yoagentharan",
-    role: "Cofounder",
-    group: "Founder",
-    bio: "Centennial High School, Ellicott City student leading technical architecture and platform expansion for the disease treatment database.",
-    email: "ShravanYoagentharan@gmail.com"
-  },
-  {
     initials: "CC",
     name: "Carolyn Cao",
     role: "Cofounder",
     group: "Founder",
-    bio: "Phillips Academy student in Andover, Massachusetts and cofounder helping advance MyCureHope's mission to make trusted medical information more accessible.",
+    bio: "Co-developed the open-source disease treatment database serving tens of thousands of users globally.",
     email: "CaoCarolyn4@gmail.com"
+  },
+  {
+    initials: "SY",
+    name: "Shravan Yoagentharan",
+    role: "Cofounder",
+    group: "Founder",
+    bio: "Leads MyCureHope's technical architecture and platform expansion, helping bring trusted medical information to tens of thousands of users across 78 countries. A Centennial High School student in Ellicott City, Maryland.",
+    email: "ShravanYoagentharan@gmail.com"
   },
   {
     initials: "MS",
