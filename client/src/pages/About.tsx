@@ -27,7 +27,7 @@ const people: Person[] = [
     name: "Shravan Yoagentharan",
     role: "Cofounder",
     group: "Founder",
-    bio: "Leads MyCureHope's technical architecture and platform expansion, helping bring trusted medical information to tens of thousands of users across 78 countries. A Centennial High School student in Ellicott City, Maryland.",
+    bio: "Leads MyCureHope's technical architecture and platform expansion, helping bring trusted medical information to tens of thousands of users across 78 countries.",
     email: "ShravanYoagentharan@gmail.com",
   },
   {
